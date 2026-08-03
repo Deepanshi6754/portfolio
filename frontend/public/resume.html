@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deepanshi - MERN Stack Developer Resume</title>
+  <style>
+    /*********************************************************
+      ATS-OPTIMIZED RESUME — Single column, standard fonts,
+      clean & parseable layout. Optimized for A4 printing.
+    *********************************************************/
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Calibri', 'Arial', 'Helvetica', sans-serif;
+      font-size: 12pt;
+      line-height: 1.25;
+      color: #1a1a1a;
+      background: #eef0f3;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 16px auto;
+      background: #ffffff;
+      padding: 13mm 15mm 10mm 15mm;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ---------- Header ---------- */
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #111111;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .header h1 {
+      font-size: 26pt;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #111111;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .header .title {
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: #222222;
+      margin-top: 3px;
+    }
+
+    .header .contact {
+      font-size: 10.5pt;
+      color: #333333;
+      margin-top: 5px;
+      line-height: 1.5;
+    }
+
+    .header .contact a {
+      color: #1a1a1a;
+      text-decoration: none;
+    }
+
+    /* ---------- Sections ---------- */
+    .section {
+      margin-top: 9px;
+    }
+
+    .section-title {
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: #111111;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid #111111;
+      padding-bottom: 2px;
+      margin-bottom: 6px;
+    }
+
+    /* ---------- Text ---------- */
+    p,
+    li {
+      font-size: 11pt;
+      color: #1a1a1a;
+    }
+
+    li strong,
+    p strong {
+      color: #111111;
+    }
+
+    .summary {
+      text-align: justify;
+      font-size: 11pt;
+      line-height: 1.45;
+    }
+
+    /* ---------- Skills ---------- */
+    .skill-line {
+      font-size: 10.8pt;
+      margin-bottom: 2px;
+    }
+
+    .skill-line .label {
+      font-weight: 700;
+    }
+
+    /* ---------- Experience / Projects ---------- */
+    .item {
+      margin-bottom: 7px;
+    }
+
+    .item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .item-title {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .item-date {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #333333;
+      white-space: nowrap;
+    }
+
+    .item-sub {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #2a2a2a;
+      font-style: italic;
+      margin-top: 1px;
+    }
+
+    .item-desc {
+      margin-top: 2px;
+    }
+
+    .item-desc ul {
+      padding-left: 16px;
+      list-style: square;
+    }
+
+    .item-desc li {
+      font-size: 11pt;
+      line-height: 1.35;
+      margin-bottom: 1px;
+    }
+
+    /* ---------- Certifications / Achievements ---------- */
+    .cert-line {
+      font-size: 10.8pt;
+      margin-bottom: 2px;
+      padding-left: 14px;
+      text-indent: -14px;
+    }
+
+    /* ---------- Footer ---------- */
+    .footnote {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 10pt;
+      color: #444444;
+      border-top: 1px solid #cccccc;
+      padding-top: 5px;
+    }
+
+    /* ---------- Print button ---------- */
+    .no-print {
+      text-align: center;
+      margin: 16px 0 30px;
+    }
+
+    .no-print button {
+      font-family: 'Calibri', 'Arial', sans-serif;
+      font-size: 11pt;
+      font-weight: 700;
+      background: #1a1a1a;
+      color: #ffffff;
+      border: none;
+      padding: 10px 30px;
+      border-radius: 4px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+    }
+
+    /* ---------- Print ---------- */
+    @media print {
+      body {
+        background: #ffffff;
+        font-size: 10pt;
+      }
+
+      .page {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      @page {
+        margin: 10mm 12mm;
+        size: A4;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page">
+
+    <!-- ======================= HEADER ======================= -->
+    <div class="header">
+      <h1>Deepanshi</h1>
+      <div class="title">MERN Stack Developer | Full Stack Engineer</div>
+      <div class="contact">
+        +91 7017874148 &nbsp;|&nbsp; deepanshikalkhanday@gmail.com &nbsp;|&nbsp; Shamli, Uttar Pradesh, India<br />
+        <a href="https://github.com/Deepanshi6754" target="_blank">github.com/Deepanshi6754</a> &nbsp;|&nbsp;
+        <a href="https://www.linkedin.com/in/deepanshichouhan" target="_blank">linkedin.com/in/deepanshichouhan</a>
+      </div>
+    </div>
+
+    <!-- ===================== SUMMARY ====================== -->
+    <div class="section">
+      <div class="section-title">Professional Summary</div>
+      <p class="summary">
+        Motivated <strong>MERN Stack Developer</strong> and <strong>Computer Science Engineering</strong> student with
+        hands-on experience in building <strong>full-stack web applications</strong> using <strong>MongoDB</strong>,
+        <strong>Express.js</strong>, <strong>React.js</strong>, and <strong>Node.js</strong>. Skilled in
+        <strong>REST API</strong> development, <strong>JWT authentication</strong>, <strong>responsive UI</strong>
+        design,
+        and <strong>database management</strong>. Experienced through <strong>three industry internships</strong> and
+        multiple deployed projects including a <strong>real-time chat platform</strong>, <strong>AI video
+          generator</strong>,
+        and <strong>recipe sharing application</strong>. Proven ability to collaborate in <strong>agile teams</strong>
+        using
+        <strong>Git</strong> and <strong>GitHub</strong> while delivering clean, maintainable, and <strong>scalable
+          code</strong>.
+      </p>
+    </div>
+
+    <!-- ====================== SKILLS ====================== -->
+    <div class="section">
+      <div class="section-title">Technical Skills</div>
+      <div class="skill-line"><span class="label">Languages:</span> <strong>JavaScript</strong>, C, C++, SQL, HTML5,
+        CSS3</div>
+      <div class="skill-line"><span class="label">Frontend:</span> <strong>React.js</strong>, Responsive Web Design,
+        Bootstrap, Tailwind CSS</div>
+      <div class="skill-line"><span class="label">Backend:</span> <strong>Node.js</strong>, <strong>Express.js</strong>,
+        <strong>REST API</strong>, <strong>JWT Authentication</strong>, bcrypt</div>
+      <div class="skill-line"><span class="label">Database:</span> <strong>MongoDB</strong>, Mongoose, MySQL</div>
+      <div class="skill-line"><span class="label">Tools &amp; Other:</span> <strong>Git</strong>,
+        <strong>GitHub</strong>, Postman, VS Code, Power BI, <strong>Socket.io</strong>, Agile Methodology</div>
+    </div>
+
+    <!-- =================== WORK EXPERIENCE =================== -->
+    <div class="section">
+      <div class="section-title">Work Experience</div>
+
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">MERN Stack Developer Intern</span>
+          <span class="item-date">June 2026 – July 2026</span>
+        </div>
+        <div class="item-sub">Excellence Technology Pvt. Ltd., Mohali, Punjab</div>
+        <div class="item-desc">
+          <ul>
+            <li>Developed scalable <strong>MERN Stack</strong> web applications using <strong>React.js</strong>,
+              <strong>Node.js</strong>, <strong>Express.js</strong>, and <strong>MongoDB</strong>.</li>
+            <li>Built secure <strong>REST APIs</strong> using <strong>JWT Authentication</strong> and
+              <strong>bcrypt</strong> encryption.</li>
+            <li>Integrated <strong>MongoDB</strong> database with optimized backend architecture and query performance.
+            </li>
+            <li>Collaborated effectively using <strong>Git</strong>, <strong>GitHub</strong>, and <strong>Agile</strong>
+              development practices.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">Full Stack Development Intern</span>
+          <span class="item-date">June 2025 – August 2025</span>
+        </div>
+        <div class="item-sub">Coding Blocks, Panipat</div>
+        <div class="item-desc">
+          <ul>
+            <li>Developed <strong>full-stack web applications</strong> using <strong>MongoDB</strong>,
+              <strong>Express.js</strong>, <strong>React.js</strong>, and <strong>Node.js</strong> with responsive,
+              component-based interfaces.</li>
+            <li>Built and consumed <strong>RESTful APIs</strong> with <strong>JWT authentication</strong>, secure
+              routing, and input validation.</li>
+            <li>Collaborated with cross-functional teams using <strong>Git</strong> and <strong>GitHub</strong>
+              workflows, following <strong>MVC architecture</strong> and clean-code best practices.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">Frontend &amp; Data Analytics Intern</span>
+          <span class="item-date">June 2024 – August 2024</span>
+        </div>
+        <div class="item-sub">Geeta Technical Hub, Panipat</div>
+        <div class="item-desc">
+          <ul>
+            <li>Built <strong>responsive user interfaces</strong> with <strong>React.js</strong>, HTML, CSS, and
+              <strong>JavaScript</strong>, improving user experience and performance.</li>
+            <li>Designed interactive dashboards in <strong>Power BI</strong> and performed <strong>data
+                cleaning</strong> and <strong>visualization</strong> to support business reporting.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PROJECTS ===================== -->
+    <div class="section">
+      <div class="section-title">Projects</div>
+
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">KimiChat - AI Chat Platform</span>
+          <span class="item-date">Jan 2026 – Apr 2026</span>
+        </div>
+        <div class="item-desc">
+          <ul>
+            <li>Built a <strong>real-time chat application</strong> using the <strong>MERN stack</strong> with
+              <strong>Socket.io</strong>, delivering instant messaging and community features.</li>
+            <li>Integrated <strong>JWT-secured authentication</strong> and <strong>AI-powered messaging</strong> for an
+              enhanced and secure user experience.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">Zenith - MERN E-Commerce Platform</span>
+          <span class="item-date">june 2026 – july 2026</span>
+        </div>
+        <div class="item-desc">
+          <ul>
+            <li>Developed a <strong>full-stack e-commerce application</strong> with product catalog, shopping cart,
+              order management, and user authentication.</li>
+            <li>Implemented secure <strong>RESTful backend</strong> endpoints with <strong>MongoDB</strong> schema
+              design and <strong>responsive React</strong> frontend.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">AI Video Generator</span>
+          <span class="item-date">Jul 2025 – Aug 2025</span>
+        </div>
+        <div class="item-desc">
+          <ul>
+            <li>Created an <strong>AI-powered application</strong> that generates videos from user prompts using
+              third-party <strong>AI APIs</strong>.</li>
+            <li>Engineered secure backend processing with <strong>Node.js</strong>, <strong>Express.js</strong>, and
+              <strong>MongoDB</strong> for scalable media generation.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">Recipe Sharing Platform</span>
+          <span class="item-date">Aug 2025 – Oct 2025</span>
+        </div>
+        <div class="item-desc">
+          <ul>
+            <li>Designed a <strong>MERN stack application</strong> enabling users to create, search, edit, and delete
+              recipes.</li>
+            <li>Implemented secure user authentication and password hashing using <strong>JWT</strong> and
+              <strong>bcrypt</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== EDUCATION ===================== -->
+    <div class="section">
+      <div class="section-title">Education</div>
+
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">Bachelor of Technology in Computer Science Engineering</span>
+          <span class="item-date">2023 – 2027</span>
+        </div>
+        <div class="item-sub">Geeta University, Panipat</div>
+        <div class="item-desc"><span class="detail"><strong>CGPA: 8.5 / 10</strong></span></div>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">Higher Secondary School (XII)</span>
+          <span class="item-date">2021 – 2023</span>
+        </div>
+        <div class="item-sub">DUVIC</div>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">Secondary School (X)</span>
+          <span class="item-date">2020 – 2021</span>
+        </div>
+        <div class="item-sub">DUVIC</div>
+      </div>
+    </div>
+
+    <!-- =================== CERTIFICATIONS =================== -->
+    <div class="section">
+      <div class="section-title">Certifications</div>
+      <div class="cert-line">• <strong>Introduction to Internet of Things</strong> - NPTEL, IIT Kharagpur (Elite
+        Certificate)</div>
+      <div class="cert-line">• <strong>Introduction to Google Cloud Platform</strong> - Simplilearn</div>
+      <div class="cert-line">• <strong>Spring Boot Development</strong> - ICAT</div>
+      <div class="cert-line">• <strong>Prompt Engineering</strong> - Online Platform</div>
+    </div>
+
+    <!-- =================== ACHIEVEMENTS =================== -->
+    <div class="section">
+      <div class="section-title">Achievements</div>
+      <div class="cert-line">• Solved <strong>200+ programming problems</strong> on LeetCode</div>
+      <div class="cert-line">• Participant, <strong>HackForge 2025 Hackathon</strong></div>
+      <div class="cert-line">• Deployed <strong>4+ production-ready full-stack MERN projects</strong></div>
+    </div>
+
+    <!-- <div class="footnote">Available for internships and full-time MERN Stack / Full Stack Developer opportunities</div> -->
+
+  </div>
+
+  <!-- ==================== PRINT BUTTON ==================== -->
+  <div class="no-print">
+    <button onclick="window.print()">Print / Download PDF</button>
+  </div>
+
+</body>
+
+</html>
