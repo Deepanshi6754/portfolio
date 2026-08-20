@@ -124,43 +124,43 @@ const seedData = async () => {
     const experiences = [
       {
         role: 'MERN Stack Developer Intern',
-        company: 'WebTech Solutions',
-        duration: 'Jan 2025 - Present',
+        company: 'Excellence Technology Pvt. Ltd.',
+        duration: 'June 2026 - July 2026',
         type: 'Internship',
         description: [
-          'Developed responsive frontend UI components using React.js and CSS modules.',
-          'Built RESTful API endpoints using Node.js and Express.js.',
-          'Implemented user authentication, routing, and database integrations with MongoDB.',
-          'Collaborated with senior developers through Git and GitHub workflows.'
+          'Developed scalable MERN Stack web applications using React.js, Node.js, Express.js and MongoDB.',
+          'Built secure REST APIs using JWT Authentication and bcrypt encryption.',
+          'Integrated MongoDB database with optimized backend architecture.',
+          'Worked collaboratively using Git, GitHub and Agile development practices.'
         ]
       },
       {
-        role: 'Full Stack Development Training',
-        company: 'EdTech Academy',
-        duration: 'June 2024 - Dec 2024',
-        type: 'Training',
+        role: 'Full Stack Developer Intern',
+        company: 'Coding Blocks',
+        duration: 'June 2025 - July 2025',
+        type: 'Internship',
         description: [
-          'Underwent intensive 6-month classroom and hands-on training in full stack web technologies.',
-          'Built multiple frontend and MERN projects covering e-commerce, portfolios, and utility apps.',
-          'Mastered database designing with MongoDB and MySQL.',
-          'Learned clean coding practices, MVC architecture, and API design.'
+          'Built responsive web applications using React.js.',
+          'Developed REST APIs using Node.js and Express.js.',
+          'Integrated frontend and backend modules.',
+          'Improved application performance and code quality.'
         ]
       },
       {
-        role: 'B.Tech in Computer Science Engineering',
-        company: 'CSE Department, University Institute of Technology',
-        duration: '2022 - 2026',
-        type: 'Education',
+        role: 'Frontend & Data Analytics Intern',
+        company: 'Geeta Technical Hub',
+        duration: 'June 2024 - July 2024',
+        type: 'Internship',
         description: [
-          '4th Year Computer Science Engineering Student.',
-          'Acquired strong foundations in Data Structures & Algorithms, OOPs, Database Management Systems, and Computer Networks.',
-          'Active member of the Coding Club and Web Development Cell.',
-          'Maintaining a CGPA of 8.5/10.'
+          'Designed responsive user interfaces.',
+          'Created Power BI dashboards for business insights.',
+          'Performed data cleaning and visualization using Excel and Power BI.'
         ]
       }
     ];
     await Experience.insertMany(experiences);
     console.log('Seeded Experiences.');
+
 
     // Seed Achievements
     const achievements = [

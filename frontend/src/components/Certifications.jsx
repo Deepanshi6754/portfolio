@@ -1,7 +1,13 @@
-import React from 'react';
-import { Award, ShieldCheck, Calendar, ExternalLink } from 'lucide-react';
+import React, { useState } from 'react';
+import { Award, ShieldCheck, Calendar, ExternalLink, CheckCircle } from 'lucide-react';
 
 const Certifications = ({ certifications }) => {
+  const [imgErrors, setImgErrors] = useState({});
+
+  const handleImgError = (idx) => {
+    setImgErrors(prev => ({ ...prev, [idx]: true }));
+  };
+
   return (
     <section id="certifications" className="section">
       <div className="container">
@@ -18,7 +24,22 @@ const Certifications = ({ certifications }) => {
               style={{ transitionDelay: `${index * 0.1}s` }}
             >
               <div className="cert-image-container">
-                <img src={cert.image} alt={cert.title} loading="lazy" />
+                {!imgErrors[index] ? (
+                  <img 
+                    src={cert.image} 
+                    alt={cert.title} 
+                    loading="lazy" 
+                    onError={() => handleImgError(index)} 
+                  />
+                ) : (
+                  <div className="cert-fallback-graphic">
+                    <Award size={40} style={{ color: "var(--color-secondary)" }} />
+                    <span className="cert-fallback-title">{cert.title}</span>
+                  </div>
+                )}
+                <div className="cert-badge-floating">
+                  <CheckCircle size={14} /> Verified
+                </div>
               </div>
               
               <div className="cert-info">
@@ -30,14 +51,16 @@ const Certifications = ({ certifications }) => {
                   <span>{cert.date}</span>
                 </div>
                 
-                <a 
-                  href={cert.verifyUrl} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="cert-verify-link"
-                >
-                  <ShieldCheck size={18} /> Verify Credential <ExternalLink size={14} />
-                </a>
+                {cert.verifyUrl && cert.verifyUrl !== '#' && (
+                  <a 
+                    href={cert.verifyUrl} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="cert-verify-link"
+                  >
+                    <ShieldCheck size={18} /> Verify Credential <ExternalLink size={14} />
+                  </a>
+                )}
               </div>
             </div>
           ))}
@@ -48,3 +71,4 @@ const Certifications = ({ certifications }) => {
 };
 
 export default Certifications;
+
