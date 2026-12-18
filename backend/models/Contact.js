@@ -3,23 +3,28 @@ const mongoose = require('mongoose');
 const ContactSchema = new mongoose.Schema({
   name: {
     type: String,
-    required: [true, 'Please add a name']
+    required: [true, 'Please add a name'],
+    trim: true
   },
   email: {
     type: String,
     required: [true, 'Please add an email'],
+    trim: true,
+    lowercase: true,
     match: [
-      /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
+      /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,
       'Please add a valid email'
     ]
   },
   subject: {
     type: String,
-    required: [true, 'Please add a subject']
+    required: [true, 'Please add a subject'],
+    trim: true
   },
   message: {
     type: String,
-    required: [true, 'Please add a message']
+    required: [true, 'Please add a message'],
+    trim: true
   },
   createdAt: {
     type: Date,

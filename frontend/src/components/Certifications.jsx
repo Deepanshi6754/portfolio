@@ -1,69 +1,95 @@
-import React, { useState } from 'react';
-import { Award, ShieldCheck, Calendar, ExternalLink, CheckCircle } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import Achievements from './Achievements';
 
-const Certifications = ({ certifications }) => {
-  const [imgErrors, setImgErrors] = useState({});
+const VERIFIED_CERTIFICATIONS = [
+  {
+    title: 'Introduction to Internet of Things',
+    issuer: 'NPTEL — IIT Kharagpur',
+    tag: 'Elite · 76%',
+    date: '2024',
+    verifyUrl: '#',
+  },
+  {
+    title: 'Introduction to Google Cloud Platform',
+    issuer: 'Simplilearn',
+    tag: 'Cloud',
+    date: '2025',
+    verifyUrl: '#',
+  },
+  {
+    title: 'Spring Boot Development',
+    issuer: 'ICAT',
+    tag: 'Backend',
+    date: '2025',
+    verifyUrl: '#',
+  },
+  {
+    title: 'Prompt Engineering',
+    issuer: 'Online Certification',
+    tag: 'AI Workflows',
+    date: '2025',
+    verifyUrl: '#',
+  },
+];
 
-  const handleImgError = (idx) => {
-    setImgErrors(prev => ({ ...prev, [idx]: true }));
-  };
+const Certifications = ({ certifications = [], achievements = [] }) => {
+  const certs =
+    Array.isArray(certifications) && certifications.length > 0
+      ? certifications
+      : VERIFIED_CERTIFICATIONS;
 
   return (
-    <section id="certifications" className="section">
+    <section id="credentials" className="section-block">
       <div className="container">
-        <div className="section-header reveal">
-          <span className="section-subtitle">Verified Credentials</span>
-          <h2 className="section-title">Certifications</h2>
+        <div className="section-kicker-row reveal-item">
+          <span className="section-kicker">
+            <span className="section-kicker-num">05 //</span> Certifications &amp; Achievements
+          </span>
+          <span className="section-kicker">Verified Credentials</span>
         </div>
 
-        <div className="cert-grid">
-          {certifications.map((cert, index) => (
-            <div 
-              key={cert._id || index} 
-              className="cert-card glass-panel reveal"
-              style={{ transitionDelay: `${index * 0.1}s` }}
-            >
-              <div className="cert-image-container">
-                {!imgErrors[index] ? (
-                  <img 
-                    src={cert.image} 
-                    alt={cert.title} 
-                    loading="lazy" 
-                    onError={() => handleImgError(index)} 
-                  />
-                ) : (
-                  <div className="cert-fallback-graphic">
-                    <Award size={40} style={{ color: "var(--color-secondary)" }} />
-                    <span className="cert-fallback-title">{cert.title}</span>
+        <h2
+          className="section-heading-xl reveal-item"
+          style={{ marginBottom: 'clamp(1.5rem, 2.8vw, 2.25rem)' }}
+        >
+          Credentials &amp; <span className="serif-italic">milestones</span>
+        </h2>
+
+        <div className="credentials-grid">
+          <div className="cert-ledger reveal-item">
+            {certs.map((cert, index) => {
+              const hasVerify =
+                cert.verifyUrl &&
+                cert.verifyUrl !== '#' &&
+                cert.verifyUrl !== 'YOUR_CERTIFICATE_LINK';
+
+              return (
+                <div key={cert._id || `${cert.title}-${index}`} className="cert-ledger-row">
+                  <span className="cert-num">0{index + 1}</span>
+                  <div>
+                    <h3 className="cert-title">{cert.title}</h3>
+                    <div className="cert-issuer">{cert.issuer}</div>
                   </div>
-                )}
-                <div className="cert-badge-floating">
-                  <CheckCircle size={14} /> Verified
+                  <div className="cert-right">
+                    {cert.tag && <span className="timeline-tag">{cert.tag}</span>}
+                    <span className="cert-date">{cert.date}</span>
+                    {hasVerify && (
+                      <a
+                        href={cert.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="cert-link"
+                      >
+                        Verify <ArrowUpRight size={12} />
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
-              
-              <div className="cert-info">
-                <span className="cert-issuer">{cert.issuer}</span>
-                <h3 className="cert-card-title">{cert.title}</h3>
-                
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
-                  <Calendar size={14} />
-                  <span>{cert.date}</span>
-                </div>
-                
-                {cert.verifyUrl && cert.verifyUrl !== '#' && (
-                  <a 
-                    href={cert.verifyUrl} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="cert-verify-link"
-                  >
-                    <ShieldCheck size={18} /> Verify Credential <ExternalLink size={14} />
-                  </a>
-                )}
-              </div>
-            </div>
-          ))}
+              );
+            })}
+          </div>
+
+          <Achievements achievements={achievements} />
         </div>
       </div>
     </section>
@@ -71,4 +97,3 @@ const Certifications = ({ certifications }) => {
 };
 
 export default Certifications;
-

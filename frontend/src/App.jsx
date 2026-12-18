@@ -1,331 +1,310 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import CustomCursor from './components/CustomCursor';
 import Loader from './components/Loader';
-import ParticlesBackground from './components/ParticlesBackground';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Experience from './components/Experience';
-import Certifications from './components/Certifications';
-import Achievements from './components/Achievements';
-import Services from './components/Services';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
+import { getApiBaseUrl } from './config/api';
 
-// ============================================================
-//  LOCAL FALLBACK DATA (used when backend is not connected)
-// ============================================================
+const About = lazy(() => import('./components/About'));
+const Skills = lazy(() => import('./components/Skills'));
+const Projects = lazy(() => import('./components/Projects'));
+const Experience = lazy(() => import('./components/Experience'));
+const Certifications = lazy(() => import('./components/Certifications'));
+const Contact = lazy(() => import('./components/Contact'));
+const Footer = lazy(() => import('./components/Footer'));
+
 const FALLBACK_DATA = {
-  skills: [
-    { name: 'HTML5', category: 'Frontend', percentage: 95, icon: 'html5' },
-    { name: 'CSS3', category: 'Frontend', percentage: 90, icon: 'css3' },
-    { name: 'JavaScript', category: 'Frontend', percentage: 88, icon: 'javascript' },
-    { name: 'React.js', category: 'Frontend', percentage: 85, icon: 'react' },
-    { name: 'Tailwind CSS', category: 'Frontend', percentage: 85, icon: 'tailwind' },
-    { name: 'Bootstrap', category: 'Frontend', percentage: 80, icon: 'bootstrap' },
-    { name: 'Node.js', category: 'Backend', percentage: 82, icon: 'node' },
-    { name: 'Express.js', category: 'Backend', percentage: 80, icon: 'express' },
-    { name: 'MongoDB', category: 'Database', percentage: 80, icon: 'mongodb' },
-    { name: 'MySQL', category: 'Database', percentage: 75, icon: 'mysql' },
-    { name: 'Git', category: 'Tools', percentage: 85, icon: 'git' },
-    { name: 'GitHub', category: 'Tools', percentage: 88, icon: 'github' },
-    { name: 'VS Code', category: 'Tools', percentage: 90, icon: 'vscode' },
-    { name: 'Postman', category: 'Tools', percentage: 80, icon: 'postman' },
-  ],
-
-  projects: [
-    {
-      title: "KimiChat - AI Powered Chat Platform",
-      description:
-        "A real-time MERN Stack chat application with secure authentication, community chats, responsive UI, and AI-powered messaging features.",
-      technologies: [
-        "React.js",
-        "Node.js",
-        "Express.js",
-        "MongoDB",
-        "Socket.io",
-        "JWT",
-      ],
-      image: "/images/kimichat.png",
-      githubUrl: "https://github.com/Deepanshi6754/kimichat",
-      liveUrl: "https://kimichat.vercel.app",
-    },
-
-    {
-      title: "AI Video Generator",
-      description:
-        "An AI-powered web application that generates videos from user prompts using modern AI APIs with secure backend integration.",
-      technologies: [
-        "React.js",
-        "Node.js",
-        "Express.js",
-        "MongoDB",
-        "AI API",
-      ],
-      image: "/images/aivideo.png",
-      githubUrl: "https://github.com/Deepanshi6754/ai-video-generator",
-      liveUrl: "https://ai-video-generator.vercel.app",
-    },
-
-    {
-      title: "Recipe Sharing Platform",
-      description:
-        "A MERN Stack application where users can create, edit, delete, search and manage recipes with JWT authentication.",
-      technologies: [
-        "React.js",
-        "Node.js",
-        "Express.js",
-        "MongoDB",
-        "JWT",
-        "bcrypt",
-      ],
-      image: "/images/recipe.png",
-      githubUrl: "https://github.com/Deepanshi6754/recipe-sharing-platform",
-      liveUrl: "https://recipe-sharing.vercel.app",
-    },
-  ],
-
-  certifications: [
-    {
-      title: "Introduction to Internet of Things",
-      issuer: "NPTEL (IIT Kharagpur)",
-      date: "2024",
-      image: "/images/nptel.jpg",
-      verifyUrl: "YOUR_CERTIFICATE_LINK",
-    },
-    {
-      title: "Google Cloud Platform Fundamentals",
-      issuer: "Google Cloud",
-      date: "2025",
-      image: "/images/gcp.jpg",
-      verifyUrl: "#",
-    },
-    {
-      title: "Spring Boot Development",
-      issuer: "ICAT",
-      date: "2025",
-      image: "/images/springboot.jpg",
-      verifyUrl: "#",
-    },
-  ],
-
+  skills: [],
+  projects: [],
   experiences: [
     {
-      role: "MERN Stack Developer Intern",
-      company: "Excellence Technology Pvt. Ltd.",
-      location: "Mohali, Punjab",
-      duration: "June 2026 - July 2026",
-      type: "Internship",
+      role: 'MERN Stack Industrial Training',
+      company: 'Excellence Technology Pvt. Ltd.',
+      location: 'Mohali, Punjab',
+      duration: 'June 2026 – July 2026',
+      type: 'Industrial Training',
       description: [
-        "Developed scalable MERN Stack web applications using React.js, Node.js, Express.js and MongoDB.",
-        "Built secure REST APIs using JWT Authentication and bcrypt encryption.",
-        "Integrated MongoDB database with optimized backend architecture.",
-        "Worked collaboratively using Git, GitHub and Agile development practices."
-      ]
+        'Developed scalable MERN Stack web applications using React.js, Node.js, Express.js, and MongoDB.',
+        'Built secure REST APIs using JWT Authentication and bcrypt encryption.',
+        'Integrated MongoDB database with structured backend architecture and Git/GitHub collaboration.',
+      ],
     },
-
     {
-      role: "Full Stack Developer Intern",
-      company: "Coding Blocks",
-      location: "Panipat, Haryana",
-      duration: "June 2025 - July 2025",
-      type: "Internship",
+      role: 'Full Stack Development Training',
+      company: 'Coding Blocks',
+      location: 'Panipat, Haryana',
+      duration: 'June 2025 – July 2025',
+      type: 'Training',
       description: [
-        "Built responsive web applications using React.js.",
-        "Developed REST APIs using Node.js and Express.js.",
-        "Integrated frontend and backend modules.",
-        "Improved application performance and code quality."
-      ]
+        'Built responsive web applications using React.js.',
+        'Developed REST APIs using Node.js and Express.js.',
+        'Integrated frontend and backend modules following MVC architecture.',
+      ],
     },
-
     {
-      role: "Frontend & Data Analytics Intern",
-      company: "Geeta Technical Hub",
-      location: "Panipat, Haryana",
-      duration: "June 2024 - July 2024",
-      type: "Internship",
+      role: 'Frontend & Data Analytics Internship',
+      company: 'Geeta Technical Hub',
+      location: 'Panipat, Haryana',
+      duration: 'June 2024 – July 2024',
+      type: 'Internship',
       description: [
-        "Designed responsive user interfaces.",
-        "Created Power BI dashboards for business insights.",
-        "Performed data cleaning and visualization using Excel and Power BI."
-      ]
+        'Designed responsive user interfaces using React.js, HTML, CSS, and JavaScript.',
+        'Created Power BI dashboards for business insights.',
+        'Performed data cleaning and visualization using Excel and Power BI.',
+      ],
     },
   ],
-
+  certifications: [
+    {
+      title: 'Introduction to Internet of Things',
+      issuer: 'NPTEL — IIT Kharagpur',
+      tag: 'Elite · 76%',
+      date: '2024',
+      verifyUrl: '#',
+    },
+    {
+      title: 'Introduction to Google Cloud Platform',
+      issuer: 'Simplilearn',
+      tag: 'Cloud',
+      date: '2025',
+      verifyUrl: '#',
+    },
+    {
+      title: 'Spring Boot Development',
+      issuer: 'ICAT',
+      tag: 'Backend',
+      date: '2025',
+      verifyUrl: '#',
+    },
+    {
+      title: 'Prompt Engineering',
+      issuer: 'Online Certification',
+      tag: 'AI Workflows',
+      date: '2025',
+      verifyUrl: '#',
+    },
+  ],
   achievements: [
     {
-      title: "3+ MERN Projects",
-      value: "3+",
-      details: "Developed production-ready MERN Stack applications.",
-      icon: "coding",
+      title: 'Three Industry Internships & Trainings',
+      value: '2024 – 2026',
+      details:
+        'Completed practical training across MERN Stack, Full Stack Web Development, and Frontend & Data Analytics.',
     },
     {
-      title: "3 Internships",
-      value: "3",
-      details: "Completed internships in MERN, Full Stack and Data Analytics.",
-      icon: "experience",
+      title: 'HackForge 2025 Hackathon',
+      value: 'Participant',
+      details: 'Collaborated in a team environment to build software solutions under time constraints.',
     },
     {
-      title: "Elite NPTEL Certificate",
-      value: "76%",
-      details: "Introduction to Internet of Things - IIT Kharagpur.",
-      icon: "academic",
+      title: 'NPTEL Elite Certification',
+      value: '76% · IIT Kharagpur',
+      details: 'Earned Elite standing in Introduction to Internet of Things.',
     },
     {
-      title: "GitHub Projects",
-      value: "15+",
-      details: "Maintaining multiple MERN Stack repositories.",
-      icon: "github",
-    },
-  ],
-  services: [
-    {
-      title: "Frontend Development",
-      description:
-        "Building responsive React.js interfaces using modern UI/UX principles.",
-      icon: "frontend",
-    },
-    {
-      title: "Backend Development",
-      description:
-        "Developing scalable REST APIs using Node.js and Express.js.",
-      icon: "backend",
-    },
-    {
-      title: "MERN Stack Development",
-      description:
-        "Developing complete full-stack applications using MongoDB, Express.js, React.js and Node.js.",
-      icon: "fullstack",
-    },
-    {
-      title: "API Integration",
-      description:
-        "Integrating third-party APIs, AI services, authentication and payment gateways.",
-      icon: "api",
+      title: 'Full-Stack MERN Deployments',
+      value: 'GitHub & Vercel',
+      details: 'Built and deployed Zenith, RecipeHub — Recipe Sharing Platform, and KimiChat with REST APIs and JWT auth.',
     },
   ],
 };
 
+const SECTION_IDS = [
+  'hero',
+  'about',
+  'skills',
+  'projects',
+  'experience',
+  'credentials',
+  'contact',
+];
+
 function App() {
   const [isLoading, setIsLoading] = useState(true);
-  const [isLightTheme, setIsLightTheme] = useState(false);
+  const [isDarkTheme, setIsDarkTheme] = useState(true);
   const [activeSection, setActiveSection] = useState('hero');
 
   const [skills, setSkills] = useState(FALLBACK_DATA.skills);
   const [projects, setProjects] = useState(FALLBACK_DATA.projects);
-  const [certifications, setCertifications] = useState(FALLBACK_DATA.certifications);
   const [experiences, setExperiences] = useState(FALLBACK_DATA.experiences);
+  const [certifications, setCertifications] = useState(FALLBACK_DATA.certifications);
   const [achievements, setAchievements] = useState(FALLBACK_DATA.achievements);
-  const [services, setServices] = useState(FALLBACK_DATA.services);
 
-  // Fetch from backend (gracefully falls back to local data)
   useEffect(() => {
-    const fetchPortfolioData = async () => {
-      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-      try {
-        const [skillsRes, projectsRes, certsRes, expRes, achRes, servRes] = await Promise.all([
-          fetch(`${apiUrl}/skills`).then(r => r.ok ? r.json() : null).catch(() => null),
-          fetch(`${apiUrl}/projects`).then(r => r.ok ? r.json() : null).catch(() => null),
-          fetch(`${apiUrl}/certifications`).then(r => r.ok ? r.json() : null).catch(() => null),
-          fetch(`${apiUrl}/experiences`).then(r => r.ok ? r.json() : null).catch(() => null),
-          fetch(`${apiUrl}/achievements`).then(r => r.ok ? r.json() : null).catch(() => null),
-          fetch(`${apiUrl}/services`).then(r => r.ok ? r.json() : null).catch(() => null),
-        ]);
-
-        if (skillsRes?.length) setSkills(skillsRes);
-        if (projectsRes?.length) setProjects(projectsRes);
-        if (certsRes?.length) setCertifications(certsRes);
-        if (expRes?.length) setExperiences(expRes);
-        if (achRes?.length) setAchievements(achRes);
-        if (servRes?.length) setServices(servRes);
-
-        console.log('✅ Data loaded from backend API.');
-      } catch (err) {
-        console.warn('⚠️ Backend unavailable — using local fallback data.', err);
-      } finally {
-        setTimeout(() => setIsLoading(false), 1400);
-      }
-    };
-    fetchPortfolioData();
+    const loaderTimer = setTimeout(() => setIsLoading(false), 320);
+    return () => clearTimeout(loaderTimer);
   }, []);
 
-  // Theme toggle
-  const toggleTheme = () => setIsLightTheme(prev => !prev);
   useEffect(() => {
-    document.body.classList.toggle('light-theme', isLightTheme);
-  }, [isLightTheme]);
+    const apiUrl = getApiBaseUrl();
+    if (!apiUrl) return undefined;
 
-  // Scroll reveal + active section tracking
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 3500);
+
+    const fetchPortfolioData = async () => {
+      try {
+        const endpoints = [
+          'skills',
+          'projects',
+          'experiences',
+          'certifications',
+          'achievements',
+        ];
+
+        const [skillsRes, projectsRes, expRes, certsRes, achRes] = await Promise.all(
+          endpoints.map((ep) =>
+            fetch(`${apiUrl}/${ep}`, { signal: controller.signal })
+              .then((r) => (r.ok ? r.json() : null))
+              .catch(() => null)
+          )
+        );
+
+        if (Array.isArray(skillsRes) && skillsRes.length > 0) setSkills(skillsRes);
+        if (Array.isArray(projectsRes) && projectsRes.length > 0) setProjects(projectsRes);
+        if (Array.isArray(expRes) && expRes.length > 0) setExperiences(expRes);
+        if (Array.isArray(certsRes) && certsRes.length > 0) setCertifications(certsRes);
+        if (Array.isArray(achRes) && achRes.length > 0) setAchievements(achRes);
+      } catch {
+        // Fallback data already initialized
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    };
+
+    fetchPortfolioData();
+    return () => {
+      clearTimeout(timeoutId);
+      controller.abort();
+    };
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setIsDarkTheme((prev) => !prev);
+  }, []);
+
   useEffect(() => {
-    const handleScroll = () => {
-      document.querySelectorAll('.reveal').forEach(el => {
-        if (el.getBoundingClientRect().top < window.innerHeight - 80) {
-          el.classList.add('active');
+    document.body.classList.toggle('light-theme', !isDarkTheme);
+  }, [isDarkTheme]);
+
+  // Observe both initial and lazy-mounted .reveal-item nodes + track active section
+  useEffect(() => {
+    const revealVisibleInViewport = () => {
+      const thresholdY = window.innerHeight + 120;
+      document.querySelectorAll('.reveal-item:not(.is-visible)').forEach((el) => {
+        if (el.getBoundingClientRect().top <= thresholdY) {
+          el.classList.add('is-visible');
         }
       });
+    };
 
-      const sections = ['hero', 'about', 'skills', 'projects', 'experience',
-        'certifications', 'achievements', 'services', 'contact'];
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 120 && rect.bottom >= 120) {
-            setActiveSection(id);
-            break;
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
           }
+        });
+      },
+      { threshold: 0, rootMargin: '120px 0px 120px 0px' }
+    );
+
+    const observeAllReveals = () => {
+      document.querySelectorAll('.reveal-item:not(.is-visible)').forEach((el) => {
+        revealObserver.observe(el);
+      });
+      revealVisibleInViewport();
+    };
+
+    observeAllReveals();
+
+    const mutationObserver = new MutationObserver(() => {
+      observeAllReveals();
+    });
+    const mainEl = document.getElementById('main-content');
+    if (mainEl) {
+      mutationObserver.observe(mainEl, { childList: true, subtree: true });
+    }
+
+    const handleScroll = () => {
+      revealVisibleInViewport();
+
+      const scrollMarker = window.scrollY + 180;
+      for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
+        const el = document.getElementById(SECTION_IDS[i]);
+        if (el && el.offsetTop <= scrollMarker) {
+          setActiveSection(SECTION_IDS[i]);
+          break;
         }
       }
     };
 
+    handleScroll();
+
+    const safetyTimer = setTimeout(() => {
+      document.querySelectorAll('.reveal-item:not(.is-visible)').forEach((el) => {
+        el.classList.add('is-visible');
+      });
+    }, 900);
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    if (!isLoading) setTimeout(handleScroll, 200);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', revealVisibleInViewport, { passive: true });
+
+    return () => {
+      clearTimeout(safetyTimer);
+      mutationObserver.disconnect();
+      revealObserver.disconnect();
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', revealVisibleInViewport);
+    };
   }, [isLoading]);
 
-  const navigateToSection = (id) => {
+  const navigateToSection = useCallback((id) => {
     const el = document.getElementById(id);
     if (el) {
-      window.scrollTo({
-        top: el.getBoundingClientRect().top + window.scrollY - 80,
-        behavior: 'smooth'
-      });
+      const offset = 74;
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
     }
-  };
+  }, []);
 
   return (
     <>
+      <a href="#main-content" className="skip-to-content">
+        Skip to main content
+      </a>
+      <CustomCursor />
       <Loader isLoading={isLoading} />
-      {!isLoading && (
-        <>
-          <ParticlesBackground isLightTheme={isLightTheme} />
-          <Navbar
-            isLightTheme={isLightTheme}
-            toggleTheme={toggleTheme}
-            activeSection={activeSection}
+      <div className="editorial-backdrop" aria-hidden="true" />
+
+      <Navbar
+        isDarkTheme={isDarkTheme}
+        toggleTheme={toggleTheme}
+        activeSection={activeSection}
+        onNavigate={navigateToSection}
+      />
+
+      <main id="main-content" tabIndex={-1}>
+        <Hero onNavigate={navigateToSection} />
+        <Suspense fallback={null}>
+          <About />
+          <Skills skills={skills} />
+          <Projects projects={projects} />
+          <Experience experiences={experiences} />
+          <Certifications
+            certifications={certifications}
+            achievements={achievements}
           />
-          <main>
-            <Hero onNavigate={navigateToSection} />
-            <About />
-            <Skills skills={skills} />
-            <Projects projects={projects} />
-            <Experience experiences={experiences} />
-            <Certifications certifications={certifications} />
-            <Achievements achievements={achievements} />
-            <Services services={services} />
-            <Contact />
-          </main>
-          <Footer />
-        </>
-      )}
+          <Contact />
+        </Suspense>
+      </main>
+
+      <Suspense fallback={null}>
+        <Footer onNavigate={navigateToSection} />
+      </Suspense>
     </>
   );
 }
 
 export default App;
-
-
-
-
-

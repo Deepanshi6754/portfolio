@@ -3,42 +3,55 @@ const router = express.Router();
 const jwt = require('jsonwebtoken');
 const Admin = require('../models/Admin');
 const { protect } = require('../middleware/auth');
+const { createRateLimiter } = require('../middleware/security');
+const { getJwtSecret, isProduction } = require('../config/env');
 
-// Generate JWT Token
+const loginLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  message: 'Too many login attempts. Please try again after 15 minutes.',
+});
+
 const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET || 'secret123', {
-    expiresIn: '30d'
+  return jwt.sign({ id }, getJwtSecret(), {
+    expiresIn: '7d',
   });
 };
 
 // @route   POST /api/auth/login
 // @desc    Authenticate admin & get token
-// @access  Public
-router.post('/login', async (req, res) => {
+// @access  Public (rate-limited)
+router.post('/login', loginLimiter, async (req, res) => {
   try {
-    const { username, password } = req.body;
+    const { username, password } = req.body || {};
 
-    if (!username || !password) {
+    if (typeof username !== 'string' || typeof password !== 'string') {
+      return res.status(400).json({ message: 'Please provide valid username and password strings' });
+    }
+
+    const cleanUser = username.trim();
+    if (!cleanUser || !password) {
       return res.status(400).json({ message: 'Please provide username and password' });
     }
 
-    // Check for admin
-    const admin = await Admin.findOne({ username });
+    const admin = await Admin.findOne({ username: cleanUser });
 
     if (admin && (await admin.matchPassword(password))) {
-      res.json({
+      return res.json({
         success: true,
         token: generateToken(admin._id),
         admin: {
           id: admin._id,
-          username: admin.username
-        }
+          username: admin.username,
+        },
       });
-    } else {
-      res.status(401).json({ message: 'Invalid username or password' });
     }
+
+    return res.status(401).json({ message: 'Invalid username or password' });
   } catch (error) {
-    res.status(500).json({ message: 'Server error during login', error: error.message });
+    return res.status(500).json({
+      message: isProduction ? 'Authentication service error' : error.message,
+    });
   }
 });
 
@@ -46,17 +59,13 @@ router.post('/login', async (req, res) => {
 // @desc    Verify JWT token & return admin info
 // @access  Private
 router.get('/verify', protect, async (req, res) => {
-  try {
-    res.json({
-      success: true,
-      admin: {
-        id: req.admin._id,
-        username: req.admin.username
-      }
-    });
-  } catch (error) {
-    res.status(500).json({ message: 'Server error during verification', error: error.message });
-  }
+  return res.json({
+    success: true,
+    admin: {
+      id: req.admin._id,
+      username: req.admin.username,
+    },
+  });
 });
 
 module.exports = router;

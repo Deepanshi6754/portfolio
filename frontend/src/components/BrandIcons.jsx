@@ -1,5 +1,3 @@
-import React from 'react';
-
 export const Github = ({ size = 24, className, ...props }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -39,22 +37,25 @@ export const Linkedin = ({ size = 24, className, ...props }) => (
   </svg>
 );
 
-export const Instagram = ({ size = 24, className, ...props }) => (
+export const AtelierMonogram = ({ size = 28, className, ...props }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
-    viewBox="0 0 24 24"
+    viewBox="0 0 36 36"
     fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
     className={className}
+    aria-hidden="true"
     {...props}
   >
-    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    <rect x="1" y="1" width="34" height="34" stroke="currentColor" strokeOpacity="0.28" strokeWidth="1.2" />
+    <path
+      d="M7 10.5h5.8c4.4 0 7 2.8 7 7.5s-2.6 7.5-7 7.5H7v-15zm3 2.6v9.8h2.6c2.5 0 4-1.8 4-4.9s-1.5-4.9-4-4.9H10z"
+      fill="currentColor"
+    />
+    <path
+      d="M27.8 14.1c-.9-.9-2.1-1.3-3.5-1.3-2.9 0-4.8 2.1-4.8 5.2s1.9 5.2 4.8 5.2c1.4 0 2.6-.4 3.5-1.3l1.7 1.9c-1.3 1.3-3.1 2-5.3 2-4.6 0-7.8-3.2-7.8-7.8s3.2-7.8 7.8-7.8c2.2 0 4 .7 5.3 2l-1.7 1.9z"
+      fill="var(--accent)"
+    />
   </svg>
 );

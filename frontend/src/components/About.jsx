@@ -1,100 +1,80 @@
-import React from 'react';
-import { User, GraduationCap, MapPin, Mail, Calendar, Percent } from 'lucide-react';
+const PILLARS = [
+  {
+    index: '01',
+    title: 'Full Stack Architecture',
+    copy: 'Connecting React interfaces with structured Express.js REST APIs, MongoDB schemas, and JWT-protected routes.',
+  },
+  {
+    index: '02',
+    title: 'Structured Problem Solving',
+    copy: 'Practicing Data Structures and Algorithms in C++ and JavaScript to write predictable, maintainable application logic.',
+  },
+  {
+    index: '03',
+    title: 'Applied Training',
+    copy: 'Building real projects across industrial training and internships with Git, GitHub, Postman, and collaborative workflows.',
+  },
+];
+
+const FACTS = [
+  { label: 'Degree', value: 'B.Tech CSE (Final Year)' },
+  { label: 'University', value: 'Geeta University (2023–2027)' },
+  { label: 'Primary Stack', value: 'MongoDB · Express · React · Node' },
+  { label: 'Focus', value: 'MERN & Full Stack Development' },
+];
 
 const About = () => {
-  const education = [
-    {
-      degree: 'B.Tech in Computer Science Engineering',
-      institution: 'Geeta University, Panipat',
-      duration: '2023 – 2027',
-      gpa: '8.5 / 10 CGPA'
-    },
-    {
-      degree: 'Higher Secondary School Education (XII)',
-      institution: 'DUVIC',
-      duration: '2022 – 2023',
-      gpa: '75.25%'
-    },
-    {
-      degree: 'Matriculation (X)',
-      institution: 'DUVIC',
-      duration: '2020 – 2021',
-      gpa: '86.54%'
-    }
-  ];
-
   return (
-    <section id="about" className="section">
+    <section id="about" className="section-block">
       <div className="container">
-        <div className="section-header reveal">
-          <span className="section-subtitle">Get to know me</span>
-          <h2 className="section-title">About Me</h2>
+        <div className="section-kicker-row reveal-item">
+          <span className="section-kicker">
+            <span className="section-kicker-num">01 //</span> About Me
+          </span>
+          <span className="section-kicker">Engineering Profile</span>
         </div>
 
-        <div className="about-grid">
-          {/* Left: Intro & Objective */}
-          <div className="about-intro-card glass-panel reveal">
-            <h3 style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--text-title)' }}>
-              <User size={24} style={{ color: 'var(--color-primary)' }} />
-              Who I Am
-            </h3>
-            <p>
-              Hello! I'm <strong style={{ color: 'var(--text-title)' }}>Deepanshi</strong>, a fourth-year Computer Science Engineering student with a strong passion for building modern, responsive, and user-friendly web applications. My journey into technology began with a deep curiosity about problem-solving and software development, which gradually evolved into a dedication to creating impactful digital experiences.
-            </p>
-            <p>
-              Over the years, I have developed expertise in the <strong style={{ color: 'var(--color-primary)' }}>MERN Stack</strong> (MongoDB, Express.js, React.js, and Node.js), enabling me to build scalable full-stack applications from concept to deployment. I enjoy writing clean, maintainable code, designing intuitive user interfaces, and continuously learning new technologies to stay ahead in the ever-evolving world of web development. I am passionate about turning ideas into real-world solutions and embracing challenges that help me grow as a developer.
-            </p>
+        <div className="about-spread">
+          <div className="reveal-item">
+            <h2 className="about-lead-quote">
+              I am Deepanshi Chouhan, a final-year B.Tech CSE student focused on{' '}
+              <em>practical, dependable</em> full-stack web development.
+            </h2>
 
-            <div className="objective-box">
-              <h4>Career Objective</h4>
+            <div className="about-body-columns">
               <p>
-                To leverage my frontend and backend engineering skills in a challenging MERN Stack / Full Stack Developer role, contributing to innovative project deliveries while continuously growing as a software engineer.
+                Pursuing my <strong>B.Tech in Computer Science and Engineering</strong> at{' '}
+                <strong>Geeta University (2023–2027)</strong>, I focus on turning ideas into
+                complete web applications using <strong>React</strong>, <strong>Node.js</strong>,{' '}
+                <strong>Express.js</strong>, and <strong>MongoDB</strong>.
+              </p>
+              <p>
+                Across my internships, industrial training, and personal projects, I have worked
+                on both client state and server architecture—designing responsive layouts,
+                building <strong>RESTful APIs</strong>, modeling MongoDB and SQL data, and securing
+                user flows with <strong>JWT authentication</strong>.
               </p>
             </div>
           </div>
 
-          {/* Right: Education & Personal Info */}
-          <div className="about-info-card glass-panel reveal reveal-delay-2">
-            <h3 style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--text-title)', marginBottom: '16px' }}>
-              <GraduationCap size={24} style={{ color: 'var(--color-secondary)' }} />
-              Education & Profile
-            </h3>
-
-            <div className="about-education">
-              {education.map((edu, index) => (
-                <div key={index} className="edu-item">
-                  <span className="edu-duration">{edu.duration}</span>
-                  <h4 className="edu-title">{edu.degree}</h4>
-                  <p className="edu-inst">{edu.institution}</p>
-                  <p className="edu-inst" style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '4px', fontSize: '0.85rem', color: 'var(--color-cyan)' }}>
-                    <Percent size={14} /> Score: {edu.gpa}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: '24px', marginTop: '8px' }}>
-              <h4 style={{ color: 'var(--text-title)', marginBottom: '16px', fontSize: '1.1rem' }}>Personal Info</h4>
-              <div className="info-details">
-                <div className="info-item">
-                  <span className="info-label"><MapPin size={12} style={{ display: 'inline', marginRight: '4px' }} /> Location</span>
-                  <span className="info-val">India</span>
-                </div>
-                <div className="info-item">
-                  <span className="info-label"><Mail size={12} style={{ display: 'inline', marginRight: '4px' }} /> Email</span>
-                  <span className="info-val">deepanshikalkhanday@gmail.com</span>
-                </div>
-                <div className="info-item">
-                  <span className="info-label"><Calendar size={12} style={{ display: 'inline', marginRight: '4px' }} /> Availability</span>
-                  <span className="info-val">Available for Internships</span>
-                </div>
-                <div className="info-item">
-                  <span className="info-label"><GraduationCap size={12} style={{ display: 'inline', marginRight: '4px' }} /> Degree</span>
-                  <span className="info-val">B.Tech CSE (Final Year)</span>
-                </div>
+          <div className="about-pillars-panel reveal-item">
+            {PILLARS.map((pillar) => (
+              <div key={pillar.index} className="pillar-row">
+                <div className="pillar-index">[ {pillar.index} ]</div>
+                <h3 className="pillar-title">{pillar.title}</h3>
+                <p className="pillar-copy">{pillar.copy}</p>
               </div>
-            </div>
+            ))}
           </div>
+        </div>
+
+        <div className="about-facts-strip reveal-item">
+          {FACTS.map((fact) => (
+            <div key={fact.label} className="fact-cell">
+              <span className="fact-label">{fact.label}</span>
+              <span className="fact-value">{fact.value}</span>
+            </div>
+          ))}
         </div>
       </div>
     </section>

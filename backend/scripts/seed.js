@@ -1,7 +1,6 @@
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 
-// Load schemas
 const Project = require('../models/Project');
 const Skill = require('../models/Skill');
 const Certification = require('../models/Certification');
@@ -13,214 +12,187 @@ dotenv.config();
 
 const seedData = async () => {
   try {
-    // Connect to database
     await mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/portfolio');
     console.log('MongoDB Connected for Seeding...');
 
-    // Clear existing data
-    await Project.deleteMany();
-    await Skill.deleteMany();
-    await Certification.deleteMany();
-    await Experience.deleteMany();
-    await Achievement.deleteMany();
-    await Service.deleteMany();
-
+    await Promise.all([
+      Project.deleteMany(),
+      Skill.deleteMany(),
+      Certification.deleteMany(),
+      Experience.deleteMany(),
+      Achievement.deleteMany(),
+      Service.deleteMany(),
+    ]);
     console.log('Cleared existing data.');
 
-    // Seed Projects
     const projects = [
       {
-        title: 'E-Commerce Website',
-        description: 'A complete full-stack e-commerce marketplace featuring product search, detailed views, shopping cart, user authentication, checkout, and admin dashboard.',
-        technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Redux', 'Stripe'],
-        image: 'https://images.unsplash.com/photo-1557821552-17105176677c?w=600&auto=format&fit=crop&q=60',
-        githubUrl: 'https://github.com/deepanshi-cse/ecommerce-mern',
-        liveUrl: 'https://ecommerce-mern-live.vercel.app',
-        featured: true
+        title: 'Zenith — Full Stack E-Commerce Platform',
+        description:
+          'A full-stack e-commerce storefront and order management platform engineered with the MERN stack, pairing structured product browsing with authenticated user flows.',
+        technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Redux', 'JWT'],
+        image: '/projects/zenith.png',
+        githubUrl: 'https://github.com/Deepanshi6754/zenith',
+        liveUrl: 'https://zenith-ashy-eight.vercel.app/',
+        featured: true,
       },
       {
-        title: 'Student Management System',
-        description: 'A comprehensive academic portal for managing student records, attendance, courses, grades, and faculty allocations, including interactive dashboards.',
-        technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS', 'Chart.js'],
-        image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&auto=format&fit=crop&q=60',
-        githubUrl: 'https://github.com/deepanshi-cse/student-management',
-        liveUrl: 'https://student-portal-live.vercel.app',
-        featured: true
+        title: 'RecipeHub — Recipe Sharing Platform',
+        description:
+          'A community recipe application allowing users to publish, search, edit, and manage culinary recipes backed by authenticated MongoDB persistence.',
+        technologies: ['React', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'REST APIs'],
+        image: '/projects/recipe.png',
+        githubUrl: 'https://github.com/Deepanshi6754/Recipe-sharing-plateform',
+        liveUrl: 'https://recipe-sharing-plateform.vercel.app/',
+        featured: true,
       },
       {
-        title: 'Developer Portfolio',
-        description: 'A professional glassmorphism portfolio website built with the MERN stack, featuring dynamic data loading, smooth animations, and a contact form with email alerts.',
-        technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Framer Motion', 'Vanilla CSS'],
-        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&auto=format&fit=crop&q=60',
-        githubUrl: 'https://github.com/deepanshi-cse/mern-portfolio',
-        liveUrl: 'https://deepanshi-portfolio.vercel.app',
-        featured: true
+        title: 'KimiChat — Chat Application',
+        description:
+          'A real-time MERN stack chat platform built around instant bi-directional messaging, community conversations, and AI-assisted chat interactions.',
+        technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Socket.IO', 'JWT'],
+        image: '/projects/kimichat.png',
+        githubUrl: 'https://github.com/Deepanshi6754/kimichat',
+        liveUrl: 'https://kimichat.vercel.app/',
+        featured: true,
       },
-      {
-        title: 'Weather App',
-        description: 'A sleek, real-time weather application showing current weather conditions, 7-day forecast, dynamic theme changes based on weather status, and interactive charts.',
-        technologies: ['React.js', 'OpenWeather API', 'CSS Grid/Flexbox', 'JavaScript'],
-        image: 'https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=600&auto=format&fit=crop&q=60',
-        githubUrl: 'https://github.com/deepanshi-cse/react-weather-app',
-        liveUrl: 'https://weather-forecast-live.vercel.app',
-        featured: false
-      }
     ];
     await Project.insertMany(projects);
-    console.log('Seeded Projects.');
 
-    // Seed Skills
     const skills = [
       // Frontend
-      { name: 'HTML5', category: 'Frontend', percentage: 95, icon: 'html5' },
-      { name: 'CSS3', category: 'Frontend', percentage: 90, icon: 'css3' },
-      { name: 'JavaScript', category: 'Frontend', percentage: 88, icon: 'javascript' },
-      { name: 'React.js', category: 'Frontend', percentage: 85, icon: 'react' },
-      { name: 'Tailwind CSS', category: 'Frontend', percentage: 85, icon: 'tailwind' },
-      { name: 'Bootstrap', category: 'Frontend', percentage: 80, icon: 'bootstrap' },
+      { name: 'HTML', category: 'Frontend', percentage: 100, icon: 'html5' },
+      { name: 'CSS', category: 'Frontend', percentage: 100, icon: 'css3' },
+      { name: 'JavaScript', category: 'Frontend', percentage: 100, icon: 'javascript' },
+      { name: 'React', category: 'Frontend', percentage: 100, icon: 'react' },
+      { name: 'Redux', category: 'Frontend', percentage: 100, icon: 'redux' },
+      { name: 'Bootstrap', category: 'Frontend', percentage: 100, icon: 'bootstrap' },
       // Backend
-      { name: 'Node.js', category: 'Backend', percentage: 82, icon: 'node' },
-      { name: 'Express.js', category: 'Backend', percentage: 80, icon: 'express' },
+      { name: 'Node.js', category: 'Backend', percentage: 100, icon: 'node' },
+      { name: 'Express.js', category: 'Backend', percentage: 100, icon: 'express' },
+      { name: 'REST APIs', category: 'Backend', percentage: 100, icon: 'api' },
+      { name: 'JWT', category: 'Backend', percentage: 100, icon: 'jwt' },
       // Database
-      { name: 'MongoDB', category: 'Database', percentage: 80, icon: 'mongodb' },
-      { name: 'MySQL', category: 'Database', percentage: 75, icon: 'mysql' },
+      { name: 'MongoDB', category: 'Database', percentage: 100, icon: 'mongodb' },
+      { name: 'MySQL', category: 'Database', percentage: 100, icon: 'mysql' },
+      { name: 'SQL', category: 'Database', percentage: 100, icon: 'sql' },
+      // Programming
+      { name: 'C++', category: 'Programming', percentage: 100, icon: 'cpp' },
+      { name: 'JavaScript', category: 'Programming', percentage: 100, icon: 'javascript' },
       // Tools
-      { name: 'Git', category: 'Tools', percentage: 85, icon: 'git' },
-      { name: 'GitHub', category: 'Tools', percentage: 88, icon: 'github' },
-      { name: 'VS Code', category: 'Tools', percentage: 90, icon: 'vscode' },
-      { name: 'Postman', category: 'Tools', percentage: 80, icon: 'postman' }
+      { name: 'Git', category: 'Tools', percentage: 100, icon: 'git' },
+      { name: 'GitHub', category: 'Tools', percentage: 100, icon: 'github' },
+      { name: 'Postman', category: 'Tools', percentage: 100, icon: 'postman' },
+      { name: 'VS Code', category: 'Tools', percentage: 100, icon: 'vscode' },
+      // Additional
+      { name: 'Basic Power BI', category: 'Additional', percentage: 100, icon: 'powerbi' },
+      { name: 'Excel', category: 'Additional', percentage: 100, icon: 'excel' },
+      { name: 'Data Analytics', category: 'Additional', percentage: 100, icon: 'analytics' },
     ];
     await Skill.insertMany(skills);
-    console.log('Seeded Skills.');
 
-    // Seed Certifications
     const certifications = [
       {
-        title: 'IoT Certification',
-        issuer: 'NPTEL (IIT Kharagpur)',
-        date: 'July - Oct 2024',
-        image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&auto=format&fit=crop&q=60',
-        verifyUrl: 'https://nptel.ac.in/'
+        title: 'Introduction to Internet of Things (Elite)',
+        issuer: 'NPTEL — IIT Kharagpur',
+        date: '2024',
+        image: '/images/nptel.jpg',
+        verifyUrl: '#',
       },
       {
-        title: 'Web Development Certification',
-        issuer: 'Udemy / Coursera',
-        date: 'Jan - April 2024',
-        image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&auto=format&fit=crop&q=60',
-        verifyUrl: '#'
+        title: 'Introduction to Google Cloud Platform',
+        issuer: 'Simplilearn',
+        date: '2025',
+        image: '/images/gcp.jpg',
+        verifyUrl: '#',
       },
       {
-        title: 'Java Programming Certification',
-        issuer: 'Oracle / InfoSys Springboard',
-        date: 'Nov - Dec 2023',
-        image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format&fit=crop&q=60',
-        verifyUrl: '#'
-      }
+        title: 'Spring Boot Development',
+        issuer: 'ICAT',
+        date: '2025',
+        image: '/images/springboot.jpg',
+        verifyUrl: '#',
+      },
+      {
+        title: 'Prompt Engineering',
+        issuer: 'Online Certification',
+        date: '2025',
+        image: '/images/gcp.jpg',
+        verifyUrl: '#',
+      },
     ];
     await Certification.insertMany(certifications);
-    console.log('Seeded Certifications.');
 
-    // Seed Experiences
     const experiences = [
       {
-        role: 'MERN Stack Developer Intern',
-        company: 'Excellence Technology Pvt. Ltd.',
-        duration: 'June 2026 - July 2026',
-        type: 'Internship',
+        role: 'MERN Stack Industrial Training',
+        company: 'Excellence Technology Pvt. Ltd., Mohali',
+        duration: 'June 2026 – July 2026',
+        type: 'Industrial Training',
         description: [
-          'Developed scalable MERN Stack web applications using React.js, Node.js, Express.js and MongoDB.',
+          'Developed scalable MERN Stack web applications using React.js, Node.js, Express.js, and MongoDB.',
           'Built secure REST APIs using JWT Authentication and bcrypt encryption.',
-          'Integrated MongoDB database with optimized backend architecture.',
-          'Worked collaboratively using Git, GitHub and Agile development practices.'
-        ]
+          'Integrated MongoDB database with structured backend architecture and Git/GitHub collaboration.',
+        ],
       },
       {
-        role: 'Full Stack Developer Intern',
-        company: 'Coding Blocks',
-        duration: 'June 2025 - July 2025',
-        type: 'Internship',
+        role: 'Full Stack Development Training',
+        company: 'Coding Blocks, Panipat',
+        duration: 'June 2025 – July 2025',
+        type: 'Training',
         description: [
           'Built responsive web applications using React.js.',
           'Developed REST APIs using Node.js and Express.js.',
-          'Integrated frontend and backend modules.',
-          'Improved application performance and code quality.'
-        ]
+          'Integrated frontend and backend modules following MVC architecture.',
+        ],
       },
       {
-        role: 'Frontend & Data Analytics Intern',
-        company: 'Geeta Technical Hub',
-        duration: 'June 2024 - July 2024',
+        role: 'Frontend & Data Analytics Internship',
+        company: 'Geeta Technical Hub, Panipat',
+        duration: 'June 2024 – July 2024',
         type: 'Internship',
         description: [
-          'Designed responsive user interfaces.',
+          'Designed responsive user interfaces using React.js, HTML, CSS, and JavaScript.',
           'Created Power BI dashboards for business insights.',
-          'Performed data cleaning and visualization using Excel and Power BI.'
-        ]
-      }
+          'Performed data cleaning and visualization using Excel and Power BI.',
+        ],
+      },
     ];
     await Experience.insertMany(experiences);
-    console.log('Seeded Experiences.');
 
-
-    // Seed Achievements
     const achievements = [
       {
-        title: 'LeetCode Problem Solving',
-        value: '200+',
-        details: 'Solved over 200 coding challenges in Data Structures & Algorithms (Java & JS).',
-        category: 'Coding',
-        icon: 'leetcode'
+        title: 'Three Industry Internships & Trainings',
+        value: '2024 – 2026',
+        details:
+          'Completed practical training across MERN Stack, Full Stack Web Development, and Frontend & Data Analytics.',
+        category: 'Experience',
+        icon: 'experience',
       },
       {
-        title: 'Hackathon Finalist',
-        value: 'Top 10',
-        details: 'Secured Top 10 rank in university-level Smart India Hackathon internal rounds.',
+        title: 'HackForge 2025 Hackathon',
+        value: 'Participant',
+        details: 'Collaborated in a team environment to build software solutions under time constraints.',
         category: 'Hackathons',
-        icon: 'hackathon'
+        icon: 'hackathon',
       },
       {
-        title: 'Academic CGPA',
-        value: '8.5 / 10',
-        details: 'Maintained a strong academic record throughout the engineering semesters.',
+        title: 'NPTEL Elite Certification',
+        value: '76% · IIT Kharagpur',
+        details: 'Earned Elite standing in Introduction to Internet of Things.',
         category: 'Academic',
-        icon: 'academic'
+        icon: 'academic',
       },
       {
-        title: 'GitHub Contributions',
-        value: '500+ Commits',
-        details: 'Active open-source contributions and hobby project repositories.',
+        title: 'Full-Stack MERN Deployments',
+        value: 'GitHub & Vercel',
+        details:
+          'Built and deployed Zenith, RecipeHub — Recipe Sharing Platform, and KimiChat with REST APIs and JWT auth.',
         category: 'Coding',
-        icon: 'github'
-      }
+        icon: 'github',
+      },
     ];
     await Achievement.insertMany(achievements);
-    console.log('Seeded Achievements.');
-
-    // Seed Services
-    const services = [
-      {
-        title: 'Frontend Development',
-        description: 'Creating high-fidelity, interactive, and responsive web layouts using React.js, Tailwind CSS, and CSS3.',
-        icon: 'frontend'
-      },
-      {
-        title: 'Backend Development',
-        description: 'Developing highly efficient, secure REST APIs and middleware components with Node.js and Express.js.',
-        icon: 'backend'
-      },
-      {
-        title: 'Full Stack Development',
-        description: 'Designing end-to-end applications from database schemas to client-side layouts using MERN technologies.',
-        icon: 'fullstack'
-      },
-      {
-        title: 'API Development & Integration',
-        description: 'Structuring clean and standardized API endpoints and integrating third-party APIs (Stripe, Weather, Auth).',
-        icon: 'api'
-      }
-    ];
-    await Service.insertMany(services);
-    console.log('Seeded Services.');
 
     console.log('Seeding completed successfully!');
     mongoose.connection.close();

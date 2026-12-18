@@ -151,7 +151,7 @@ Access it from the Hero section's **"Download CV"** button.
 
 ## 📬 Contact
 
-- **Email:** [deepanshikalkhanday@gmail.com](mailto:deepanshikalkhanday@gmail.com)
+- **Email:** [deepanshikalkhandya@gmail.com](mailto:deepanshikalkhandya@gmail.com)
 - **Phone:** +91 7017874148
 - **Location:** Shamli, Uttar Pradesh, India
 - **GitHub:** [github.com/Deepanshi6754](https://github.com/Deepanshi6754)

@@ -1,0 +1,80 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj
+4 0 obj << /Length 6678 >> stream
+BT /F2 20 Tf 0.06 0.09 0.15 rg 1 0 0 1 205.84 799.89 Tm (DEEPANSHI CHOUHAN) Tj ET
+BT /F2 10.5 Tf 0.78 0.29 0.19 rg 1 0 0 1 175.73 784.89 Tm (MERN Stack Developer | Full Stack Developer) Tj ET
+BT /F1 8.8 Tf 0.25 0.27 0.32 rg 1 0 0 1 135.02 771.89 Tm (Shamli, Uttar Pradesh, India | deepanshikalkhandya@gmail.com | +91 7017874148) Tj ET
+BT /F1 8.8 Tf 0.25 0.27 0.32 rg 1 0 0 1 135.02 760.89 Tm (GitHub: github.com/Deepanshi6754 | LinkedIn: linkedin.com/in/deepanshichouhan) Tj ET
+q 1.3 w 0.06 0.09 0.15 RG 44 754.89 m 551.28 754.89 l S Q
+BT /F2 10.5 Tf 0.06 0.09 0.15 rg 1 0 0 1 44.00 739.89 Tm (PROFESSIONAL SUMMARY) Tj ET
+q 0.8 w 0.06 0.09 0.15 RG 44 735.89 m 551.28 735.89 l S Q
+BT /F1 9.1 Tf 0.14 0.15 0.18 rg 1 0 0 1 44.00 723.89 Tm (Final-year B.Tech Computer Science and Engineering student at Geeta University with hands-on experience building) Tj ET
+BT /F1 9.1 Tf 0.14 0.15 0.18 rg 1 0 0 1 44.00 711.89 Tm (full-stack web applications using MongoDB, Express.js, React.js, and Node.js. Skilled in REST API design, JWT) Tj ET
+BT /F1 9.1 Tf 0.14 0.15 0.18 rg 1 0 0 1 44.00 699.89 Tm (authentication, responsive UI engineering, and relational/NoSQL databases.) Tj ET
+BT /F2 10.5 Tf 0.06 0.09 0.15 rg 1 0 0 1 44.00 676.89 Tm (TECHNICAL SKILLS) Tj ET
+q 0.8 w 0.06 0.09 0.15 RG 44 672.89 m 551.28 672.89 l S Q
+BT /F2 9.1 Tf 0.1 0.1 0.12 rg 1 0 0 1 44.00 660.89 Tm (Frontend:) Tj ET
+BT /F1 9.1 Tf 0.18 0.2 0.24 rg 1 0 0 1 166.00 660.89 Tm (HTML, CSS, JavaScript, React, Redux, Bootstrap) Tj ET
+BT /F2 9.1 Tf 0.1 0.1 0.12 rg 1 0 0 1 44.00 648.89 Tm (Backend:) Tj ET
+BT /F1 9.1 Tf 0.18 0.2 0.24 rg 1 0 0 1 166.00 648.89 Tm (Node.js, Express.js, REST APIs, JWT, bcrypt) Tj ET
+BT /F2 9.1 Tf 0.1 0.1 0.12 rg 1 0 0 1 44.00 636.89 Tm (Database & Programming:) Tj ET
+BT /F1 9.1 Tf 0.18 0.2 0.24 rg 1 0 0 1 166.00 636.89 Tm (MongoDB, MySQL, SQL, C++, JavaScript) Tj ET
+BT /F2 9.1 Tf 0.1 0.1 0.12 rg 1 0 0 1 44.00 624.89 Tm (Tools & Additional:) Tj ET
+BT /F1 9.1 Tf 0.18 0.2 0.24 rg 1 0 0 1 166.00 624.89 Tm (Git, GitHub, Postman, VS Code, Basic Power BI, Excel, Data Analytics) Tj ET
+BT /F2 10.5 Tf 0.06 0.09 0.15 rg 1 0 0 1 44.00 601.89 Tm (EXPERIENCE & TRAINING) Tj ET
+q 0.8 w 0.06 0.09 0.15 RG 44 597.89 m 551.28 597.89 l S Q
+BT /F2 9.3 Tf 0.1 0.1 0.12 rg 1 0 0 1 44.00 585.89 Tm (MERN Stack Industrial Training - Excellence Technology Pvt. Ltd., Mohali) Tj ET
+BT /F2 8.6 Tf 0.35 0.37 0.42 rg 1 0 0 1 449.28 585.89 Tm (June 2026 - July 2026) Tj ET
+BT /F1 8.8 Tf 0.14 0.15 0.18 rg 1 0 0 1 52.00 574.89 Tm (- Developed MERN Stack web applications with React.js, Node.js, Express.js, and MongoDB.) Tj ET
+BT /F1 8.8 Tf 0.14 0.15 0.18 rg 1 0 0 1 52.00 563.89 Tm (- Built REST APIs secured with JWT authentication, bcrypt hashing, and Git/GitHub workflows.) Tj ET
+BT /F2 9.3 Tf 0.1 0.1 0.12 rg 1 0 0 1 44.00 550.89 Tm (Full Stack Development Training - Coding Blocks, Panipat) Tj ET
+BT /F2 8.6 Tf 0.35 0.37 0.42 rg 1 0 0 1 449.28 550.89 Tm (June 2025 - July 2025) Tj ET
+BT /F1 8.8 Tf 0.14 0.15 0.18 rg 1 0 0 1 52.00 539.89 Tm (- Built responsive React.js interfaces and RESTful Node.js/Express.js backend services.) Tj ET
+BT /F1 8.8 Tf 0.14 0.15 0.18 rg 1 0 0 1 52.00 528.89 Tm (- Integrated frontend and backend modules following MVC architecture.) Tj ET
+BT /F2 9.3 Tf 0.1 0.1 0.12 rg 1 0 0 1 44.00 515.89 Tm (Frontend & Data Analytics Internship - Geeta Technical Hub, Panipat) Tj ET
+BT /F2 8.6 Tf 0.35 0.37 0.42 rg 1 0 0 1 449.28 515.89 Tm (June 2024 - July 2024) Tj ET
+BT /F1 8.8 Tf 0.14 0.15 0.18 rg 1 0 0 1 52.00 504.89 Tm (- Designed responsive interfaces with React.js, HTML5, CSS3, and JavaScript.) Tj ET
+BT /F1 8.8 Tf 0.14 0.15 0.18 rg 1 0 0 1 52.00 493.89 Tm (- Created Power BI dashboards and performed data cleaning/visualization in Excel and Power BI.) Tj ET
+BT /F2 10.5 Tf 0.06 0.09 0.15 rg 1 0 0 1 44.00 469.89 Tm (PROJECTS) Tj ET
+q 0.8 w 0.06 0.09 0.15 RG 44 465.89 m 551.28 465.89 l S Q
+BT /F2 9.2 Tf 0.1 0.1 0.12 rg 1 0 0 1 44.00 453.89 Tm (Zenith - Full Stack E-Commerce Platform \(React, Node.js, Express.js, MongoDB, Redux, JWT\)) Tj ET
+BT /F1 8.8 Tf 0.14 0.15 0.18 rg 1 0 0 1 52.00 442.89 Tm (- Built product browsing, Redux cart state, order checkout, and JWT-authenticated user flows) Tj ET
+BT /F1 8.8 Tf 0.14 0.15 0.18 rg 1 0 0 1 52.00 431.89 Tm (\(github.com/Deepanshi6754/zenith | zenith-ashy-eight.vercel.app\).) Tj ET
+BT /F2 9.2 Tf 0.1 0.1 0.12 rg 1 0 0 1 44.00 418.89 Tm (RecipeHub - Recipe Sharing Platform \(React, Node.js, Express.js, MongoDB, JWT, REST APIs\)) Tj ET
+BT /F1 8.8 Tf 0.14 0.15 0.18 rg 1 0 0 1 52.00 407.89 Tm (- Engineered CRUD recipe publishing, search, and bcrypt/JWT user authentication) Tj ET
+BT /F1 8.8 Tf 0.14 0.15 0.18 rg 1 0 0 1 52.00 396.89 Tm (\(github.com/Deepanshi6754/Recipe-sharing-plateform | recipe-sharing-plateform.vercel.app\).) Tj ET
+BT /F2 9.2 Tf 0.1 0.1 0.12 rg 1 0 0 1 44.00 383.89 Tm (KimiChat - Chat Application \(React, Node.js, Express.js, MongoDB, Socket.IO, JWT\)) Tj ET
+BT /F1 8.8 Tf 0.14 0.15 0.18 rg 1 0 0 1 52.00 372.89 Tm (- Implemented real-time Socket.IO messaging, JWT auth, and AI-assisted chat support) Tj ET
+BT /F1 8.8 Tf 0.14 0.15 0.18 rg 1 0 0 1 52.00 361.89 Tm (\(github.com/Deepanshi6754/kimichat | kimichat.vercel.app\).) Tj ET
+BT /F2 10.5 Tf 0.06 0.09 0.15 rg 1 0 0 1 44.00 337.89 Tm (EDUCATION) Tj ET
+q 0.8 w 0.06 0.09 0.15 RG 44 333.89 m 551.28 333.89 l S Q
+BT /F1 9.1 Tf 0.1 0.1 0.12 rg 1 0 0 1 44.00 321.89 Tm (B.Tech in Computer Science & Engineering - Geeta University, Panipat \(CGPA: 8.5 / 10\)) Tj ET
+BT /F2 8.6 Tf 0.35 0.37 0.42 rg 1 0 0 1 493.28 321.89 Tm (2023 - 2027) Tj ET
+BT /F1 9.1 Tf 0.1 0.1 0.12 rg 1 0 0 1 44.00 309.89 Tm (Higher Secondary Education \(XII\) - DUVIC \(75.25%\)) Tj ET
+BT /F2 8.6 Tf 0.35 0.37 0.42 rg 1 0 0 1 493.28 309.89 Tm (2022 - 2023) Tj ET
+BT /F1 9.1 Tf 0.1 0.1 0.12 rg 1 0 0 1 44.00 297.89 Tm (Secondary Education \(X\) - DUVIC \(86.54%\)) Tj ET
+BT /F2 8.6 Tf 0.35 0.37 0.42 rg 1 0 0 1 493.28 297.89 Tm (2020 - 2021) Tj ET
+BT /F2 10.5 Tf 0.06 0.09 0.15 rg 1 0 0 1 44.00 274.89 Tm (CERTIFICATIONS & ACHIEVEMENTS) Tj ET
+q 0.8 w 0.06 0.09 0.15 RG 44 270.89 m 551.28 270.89 l S Q
+BT /F1 8.8 Tf 0.14 0.15 0.18 rg 1 0 0 1 44.00 258.89 Tm (- NPTEL Elite Certificate \(76%\): Introduction to Internet of Things - IIT Kharagpur \(2024\)) Tj ET
+BT /F1 8.8 Tf 0.14 0.15 0.18 rg 1 0 0 1 44.00 247.89 Tm (- Introduction to Google Cloud Platform \(Simplilearn, 2025\) | Spring Boot Development \(ICAT, 2025\) | Prompt) Tj ET
+BT /F1 8.8 Tf 0.14 0.15 0.18 rg 1 0 0 1 44.00 236.89 Tm (Engineering \(2025\)) Tj ET
+BT /F1 8.8 Tf 0.14 0.15 0.18 rg 1 0 0 1 44.00 225.89 Tm (- Three industry internships & trainings \(2024 - 2026\) | HackForge 2025 Hackathon Participant) Tj ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000257 00000 n 
+0000006987 00000 n 
+0000007057 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+7132
+%%EOF

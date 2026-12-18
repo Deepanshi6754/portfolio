@@ -1,42 +1,58 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import { AtelierMonogram } from './BrandIcons';
 
 const Loader = ({ isLoading }) => {
-  const [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState(28);
 
   useEffect(() => {
-    if (!isLoading) {
-      setProgress(100);
-      return;
-    }
+    if (!isLoading) return;
+
     const interval = setInterval(() => {
       setProgress((prev) => {
-        if (prev >= 90) {
+        if (prev >= 96) {
           clearInterval(interval);
-          return 90;
+          return 96;
         }
-        return prev + Math.random() * 18;
+        return Math.min(96, prev + 22);
       });
-    }, 120);
+    }, 60);
+
     return () => clearInterval(interval);
   }, [isLoading]);
 
+  const displayProgress = isLoading ? progress : 100;
+
   return (
     <div
-      className="loader-container"
-      style={{
-        opacity: isLoading ? 1 : 0,
-        visibility: isLoading ? 'visible' : 'hidden'
-      }}
+      className={`editorial-loader ${!isLoading ? 'is-done' : ''}`}
+      aria-hidden={!isLoading}
     >
-      <div className="loader-logo gradient-text">&lt;Deepanshi /&gt;</div>
-      <p className="loader-tagline">MERN Stack Developer · Full Stack Engineer</p>
-      <div className="loader-progress-track">
-        <div
-          className="loader-progress-fill"
-          style={{ width: `${Math.min(progress, 100)}%` }}
-        />
+      <div className="loader-top-row">
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.65rem' }}>
+          <AtelierMonogram size={24} />
+          Atelier // Edition 2026
+        </span>
+        <span>MERN Stack Engineering</span>
       </div>
-      <div className="loader-spinner"></div>
+
+      <div className="loader-center">
+        <div className="loader-name">DEEPANSHI CHOUHAN</div>
+        <div className="loader-sub">Full Stack Developer</div>
+      </div>
+
+      <div className="loader-bottom-row">
+        <div className="loader-bar-wrap">
+          <div className="loader-bar-track">
+            <div
+              className="loader-bar-fill"
+              style={{ width: `${Math.min(displayProgress, 100)}%` }}
+            />
+          </div>
+        </div>
+        <div className="loader-percent">
+          {String(Math.min(Math.round(displayProgress), 100)).padStart(2, '0')}%
+        </div>
+      </div>
     </div>
   );
 };

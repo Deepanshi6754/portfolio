@@ -1,289 +1,88 @@
-// import React from 'react';
-// import { ArrowUp, Terminal } from 'lucide-react';
-// import { Github, Linkedin, Instagram } from './BrandIcons';
+import { ArrowUp, Download, ExternalLink } from 'lucide-react';
+import { AtelierMonogram } from './BrandIcons';
 
-// const Footer = () => {
-//   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+const FOOTER_LINKS = [
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'credentials', label: 'Credentials' },
+  { id: 'contact', label: 'Contact' },
+];
 
-//   const navLinks = [
-//     { id: 'about', name: 'About' },
-//     { id: 'skills', name: 'Skills' },
-//     { id: 'projects', name: 'Projects' },
-//     { id: 'experience', name: 'Experience' },
-//     { id: 'contact', name: 'Contact' },
-//   ];
-
-//   const scrollTo = (id) => {
-//     const el = document.getElementById(id);
-//     if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
-//   };
-
-//   return (
-//     <footer className="footer">
-//       <div className="container">
-//         {/* Top Row */}
-//         <div className="footer-top">
-//           <div className="footer-brand">
-//             <div className="footer-logo gradient-text">
-//               <Terminal size={20} style={{ color: 'var(--color-primary)' }} />
-//               &lt;Deepanshi /&gt;
-//             </div>
-//             <p className="footer-tagline">
-//               MERN Stack Developer · Full Stack Engineer · CSE Student
-//             </p>
-//             <div className="contact-social-links" style={{ gap: '8px', marginTop: '12px' }}>
-//               <a href="https://github.com/Deepanshi6754" target="_blank" rel="noopener noreferrer" className="social-circle-btn" style={{ width: '38px', height: '38px' }} aria-label="GitHub">
-//                 <Github size={16} />
-//               </a>
-//               <a href="https://www.linkedin.com/in/deepanshichouhan/" target="_blank" rel="noopener noreferrer" className="social-circle-btn" style={{ width: '38px', height: '38px' }} aria-label="LinkedIn">
-//                 <Linkedin size={16} />
-//               </a>
-//               <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="social-circle-btn" style={{ width: '38px', height: '38px' }} aria-label="Instagram">
-//                 <Instagram size={16} />
-//               </a>
-//             </div>
-//           </div>
-
-//           <div className="footer-nav-links">
-//             <h5 className="footer-nav-title">Navigation</h5>
-//             {navLinks.map(link => (
-//               <button
-//                 key={link.id}
-//                 onClick={() => scrollTo(link.id)}
-//                 className="footer-nav-link"
-//               >
-//                 {link.name}
-//               </button>
-//             ))}
-//           </div>
-
-//           <div className="footer-contact-info">
-//             <h5 className="footer-nav-title">Contact</h5>
-//             <p className="footer-contact-item">📧 deepanshikalkhandya@gmail.com</p>
-//             <p className="footer-contact-item">📞 +91 7017874148</p>
-//             <p className="footer-contact-item">📍 Shamli, UP, India</p>
-//             <a
-//               href="/resume.html"
-//               target="_blank"
-//               rel="noopener noreferrer"
-//               className="btn btn-primary"
-//               style={{ marginTop: '12px', padding: '8px 20px', fontSize: '0.82rem' }}
-//             >
-//               View Resume
-//             </a>
-//           </div>
-//         </div>
-
-//         {/* Bottom Row */}
-//         <div className="footer-container" style={{ borderTop: '1px solid var(--border-color)', paddingTop: '20px', marginTop: '20px' }}>
-//           <p className="footer-copy">
-//             © {new Date().getFullYear()} <strong>Deepanshi</strong>. All Rights Reserved. · Built with <span style={{ color: 'var(--color-primary)' }}>MERN Stack</span> ⚡
-//           </p>
-//           <button className="back-to-top-btn" onClick={scrollToTop} title="Back to Top" aria-label="Back to top" style={{ width: '38px', height: '38px' }}>
-//             <ArrowUp size={16} />
-//           </button>
-//         </div>
-//       </div>
-//     </footer>
-//   );
-// };
-
-// export default Footer;
-
-
-import React from "react";
-import { ArrowUp, Terminal, Mail } from "lucide-react";
-import { Github, Linkedin } from "./BrandIcons";
-
-const Footer = () => {
-  const scrollToTop = () =>
-    window.scrollTo({ top: 0, behavior: "smooth" });
-
-  const navLinks = [
-    { id: "about", name: "About" },
-    { id: "skills", name: "Skills" },
-    { id: "projects", name: "Projects" },
-    { id: "experience", name: "Experience" },
-    { id: "contact", name: "Contact" },
-  ];
-
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-
-    if (el) {
-      window.scrollTo({
-        top: el.getBoundingClientRect().top + window.scrollY - 80,
-        behavior: "smooth",
-      });
-    }
+const Footer = ({ onNavigate }) => {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="footer">
+    <footer className="site-footer">
       <div className="container">
-
-        {/* Top */}
-
-        <div className="footer-top">
-
-          {/* Brand */}
-
-          <div className="footer-brand">
-
-            <div className="footer-logo gradient-text">
-              <Terminal
-                size={20}
-                style={{ color: "var(--color-primary)" }}
-              />
-              &lt;Deepanshi Chouhan /&gt;
+        <div className="footer-row">
+          <div>
+            <div className="footer-brand" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.65rem' }}>
+              <AtelierMonogram size={24} />
+              <span>DEEPANSHI CHOUHAN<span style={{ color: 'var(--accent)' }}>.</span></span>
             </div>
-
-            <p className="footer-tagline">
-              MERN Stack Developer • Full Stack Engineer • CSE Student
-            </p>
-
             <p
               style={{
-                marginTop: "14px",
-                lineHeight: "1.8",
-                color: "var(--text-secondary)",
-                maxWidth: "340px",
+                fontFamily: 'var(--font-body)',
+                fontSize: '0.8125rem',
+                color: 'var(--ink-on-navy-muted)',
+                marginTop: '0.25rem',
               }}
             >
-              Passionate about building scalable full-stack web
-              applications using modern technologies and solving
-              real-world problems through clean, efficient, and
-              user-friendly software.
+              MERN Stack Developer · Geeta University CSE &apos;27
             </p>
-
-            <div
-              className="contact-social-links"
-              style={{
-                gap: "10px",
-                marginTop: "18px",
-              }}
-            >
-              <a
-                href="https://github.com/Deepanshi6754"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-circle-btn"
-                aria-label="GitHub"
-              >
-                <Github size={18} />
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/deepanshichouhan/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-circle-btn"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={18} />
-              </a>
-
-              <a
-                href="mailto:deepanshikalkhanday@gmail.com"
-                className="social-circle-btn"
-                aria-label="Email"
-              >
-                <Mail size={18} />
-              </a>
-            </div>
           </div>
 
-          {/* Navigation */}
-
-          <div className="footer-nav-links">
-
-            <h5 className="footer-nav-title">
-              Quick Links
-            </h5>
-
-            {navLinks.map((link) => (
+          <nav className="footer-nav" aria-label="Footer navigation">
+            {FOOTER_LINKS.map((link) => (
               <button
                 key={link.id}
-                onClick={() => scrollTo(link.id)}
-                className="footer-nav-link"
+                type="button"
+                onClick={() => onNavigate(link.id)}
               >
-                {link.name}
+                {link.label}
               </button>
             ))}
+          </nav>
 
-          </div>
-
-          {/* Contact */}
-
-          <div className="footer-contact-info">
-
-            <h5 className="footer-nav-title">
-              Contact
-            </h5>
-
-            <p className="footer-contact-item">
-              <strong>Email:</strong>
-              <br />
-              deepanshikalkhanday@gmail.com
-            </p>
-
-            <p className="footer-contact-item">
-              <strong>Phone:</strong>
-              <br />
-              +91 7017874148
-            </p>
-
-            <p className="footer-contact-item">
-              <strong>Location:</strong>
-              <br />
-              Shamli, Uttar Pradesh, India
-            </p>
-
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+            <a
+              href="/Deepanshi_Chouhan_Resume.pdf"
+              download="Deepanshi_Chouhan_Resume.pdf"
+              className="btn-editorial btn-editorial-primary"
+              style={{ padding: '0.65rem 1.1rem' }}
+            >
+              <Download size={14} /> Resume PDF
+            </a>
             <a
               href="/resume.html"
-              download
-              className="btn btn-primary"
-              style={{
-                marginTop: "15px",
-                padding: "10px 22px",
-              }}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-editorial btn-editorial-navy"
+              style={{ padding: '0.65rem 1rem' }}
             >
-              Download Resume
+              View CV <ExternalLink size={13} />
             </a>
-
           </div>
-
         </div>
 
-        {/* Bottom */}
-
-        <div
-          className="footer-container"
-          style={{
-            borderTop: "1px solid var(--border-color)",
-            paddingTop: "22px",
-            marginTop: "30px",
-          }}
-        >
-
-          <p className="footer-copy">
-            © {new Date().getFullYear()}{" "}
-            <strong>Deepanshi Chouhan</strong>.
-            <br />
-            Designed & Developed using React.js • JavaScript • CSS
-          </p>
+        <div className="footer-bottom">
+          <span>
+            © {new Date().getFullYear()} Deepanshi Chouhan · Built with React, Node.js, Express &amp; MongoDB
+          </span>
 
           <button
-            className="back-to-top-btn"
+            type="button"
+            className="top-btn"
             onClick={scrollToTop}
-            title="Back to Top"
-            aria-label="Back to top"
+            aria-label="Scroll back to top"
           >
-            <ArrowUp size={18} />
+            Back to top <ArrowUp size={13} />
           </button>
-
         </div>
-
       </div>
     </footer>
   );

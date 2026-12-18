@@ -1,0 +1,33 @@
+{
+  "$schema": "https://openapi.vercel.co/vercel.json",
+  "rewrites": [
+    {
+      "source": "/((?!assets/|projects/|images/|Deepanshi_Chouhan_Resume\\.pdf|resume\\.html|favicon\\.svg|icons\\.svg|profile\\.png|robots\\.txt|sitemap\\.xml).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}

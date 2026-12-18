@@ -16,7 +16,7 @@ const ExperienceSchema = new mongoose.Schema({
   type: {
     type: String,
     required: true,
-    enum: ['Internship', 'Training', 'Education', 'Job']
+    enum: ['Internship', 'Training', 'Industrial Training', 'Education', 'Job']
   },
   description: {
     type: [String],

@@ -1,148 +1,199 @@
-import React, { useState, useEffect } from 'react';
-import { Sun, Moon, Menu, X, Terminal } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Sun, Moon, Menu, X, ArrowUpRight } from 'lucide-react';
+import { AtelierMonogram } from './BrandIcons';
 
-const Navbar = ({ isLightTheme, toggleTheme, activeSection }) => {
+const NAV_LINKS = [
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'credentials', label: 'Credentials' },
+  { id: 'contact', label: 'Contact' },
+];
+
+const Navbar = ({ isDarkTheme, toggleTheme, activeSection, onNavigate }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-      setIsScrolled(scrollY > 50);
+  const toggleBtnRef = useRef(null);
+  const drawerCloseBtnRef = useRef(null);
+  const wasOpenRef = useRef(false);
 
-      // Scroll progress bar
+  useEffect(() => {
+    const onScroll = () => {
+      const scrollY = window.scrollY;
+      setIsScrolled(scrollY > 36);
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
-      setScrollProgress(progress);
+      setScrollProgress(docHeight > 0 ? (scrollY / docHeight) * 100 : 0);
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close mobile nav on Escape key
   useEffect(() => {
-    const handleKeyDown = (e) => {
+    const onKeyDown = (e) => {
       if (e.key === 'Escape') setIsMobileOpen(false);
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // Prevent body scroll when mobile nav is open
   useEffect(() => {
-    if (isMobileOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => { document.body.style.overflow = ''; };
-  }, [isMobileOpen]);
+    document.body.style.overflow = isMobileOpen ? 'hidden' : '';
 
-  const navLinks = [
-    { id: 'hero', name: 'Home' },
-    { id: 'about', name: 'About' },
-    { id: 'skills', name: 'Skills' },
-    { id: 'projects', name: 'Projects' },
-    { id: 'experience', name: 'Experience' },
-    { id: 'certifications', name: 'Certs' },
-    { id: 'achievements', name: 'Achievements' },
-    { id: 'services', name: 'Services' },
-    { id: 'contact', name: 'Contact' }
-  ];
+    if (isMobileOpen) {
+      wasOpenRef.current = true;
+      drawerCloseBtnRef.current?.focus();
+    } else if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      toggleBtnRef.current?.focus();
+    }
+
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMobileOpen]);
 
   const handleLinkClick = (id) => {
     setIsMobileOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 80;
-      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: elementPosition - offset, behavior: 'smooth' });
-    }
+    onNavigate(id);
   };
 
   return (
     <>
-      {/* Scroll Progress Bar */}
       <div
-        className="scroll-progress-bar"
+        className="scroll-progress-line"
         style={{ width: `${scrollProgress}%` }}
         aria-hidden="true"
       />
 
-      <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
-        <div className="container nav-container">
+      <header className={`site-header ${isScrolled ? 'is-scrolled' : ''}`}>
+        <div className="container nav-inner">
           <a
             href="#hero"
-            className="logo gradient-text"
-            onClick={(e) => { e.preventDefault(); handleLinkClick('hero'); }}
+            className="wordmark"
+            onClick={(e) => {
+              e.preventDefault();
+              handleLinkClick('hero');
+            }}
+            aria-label="Deepanshi Chouhan home"
           >
-            <Terminal size={22} style={{ color: 'var(--color-primary)' }} />
-            <span>&lt;Deepanshi /&gt;</span>
+            <AtelierMonogram size={28} />
+            <span className="wordmark-tag">/ Deepanshi Chouhan</span>
           </a>
 
-          {/* Desktop Nav */}
-          <nav className="nav-links" role="navigation" aria-label="Main navigation">
-            {navLinks.map((link) => (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                className={`nav-link ${activeSection === link.id ? 'active' : ''}`}
-                onClick={(e) => { e.preventDefault(); handleLinkClick(link.id); }}
-              >
-                {link.name}
-              </a>
-            ))}
+          <nav className="nav-links-desktop" aria-label="Primary navigation">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  className={`nav-item-link ${isActive ? 'is-active' : ''}`}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleLinkClick(link.id);
+                  }}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </nav>
 
-          <div className="nav-controls">
+          <div className="nav-actions">
+            <a
+              href="/Deepanshi_Chouhan_Resume.pdf"
+              download="Deepanshi_Chouhan_Resume.pdf"
+              className="nav-resume-pill"
+              data-cursor="PDF"
+            >
+              Resume <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+
             <button
-              className="theme-toggle"
+              type="button"
+              className="theme-switch-btn"
               onClick={toggleTheme}
-              aria-label={isLightTheme ? 'Switch to dark mode' : 'Switch to light mode'}
-              title={isLightTheme ? 'Switch to dark mode' : 'Switch to light mode'}
+              aria-label={isDarkTheme ? 'Switch to light editorial theme' : 'Switch to dark editorial theme'}
+              title={isDarkTheme ? 'Switch to light editorial theme' : 'Switch to dark editorial theme'}
             >
-              {isLightTheme ? <Moon size={18} /> : <Sun size={18} />}
+              {isDarkTheme ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
             </button>
+
             <button
-              className="mobile-menu-btn"
-              onClick={() => setIsMobileOpen(!isMobileOpen)}
-              aria-label="Toggle mobile menu"
+              ref={toggleBtnRef}
+              type="button"
+              className="mobile-toggle-btn"
+              onClick={() => setIsMobileOpen((prev) => !prev)}
+              aria-label="Open navigation menu"
               aria-expanded={isMobileOpen}
+              aria-controls="mobile-nav-drawer"
             >
-              {isMobileOpen ? <X size={26} /> : <Menu size={26} />}
+              {isMobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Drawer Backdrop */}
-      {isMobileOpen && (
-        <div
-          className="mobile-nav-backdrop"
-          onClick={() => setIsMobileOpen(false)}
-          aria-hidden="true"
-        />
-      )}
-
-      {/* Mobile Drawer */}
       <div
-        className={`mobile-nav ${isMobileOpen ? 'open' : ''}`}
-        role="navigation"
+        id="mobile-nav-drawer"
+        className={`mobile-drawer ${isMobileOpen ? 'is-open' : ''}`}
+        role="dialog"
+        aria-modal="true"
         aria-label="Mobile navigation"
+        aria-hidden={!isMobileOpen}
       >
-        <div className="mobile-nav-logo gradient-text">&lt;Deepanshi /&gt;</div>
-        {navLinks.map((link) => (
-          <a
-            key={link.id}
-            href={`#${link.id}`}
-            className={`mobile-nav-link ${activeSection === link.id ? 'active' : ''}`}
-            onClick={(e) => { e.preventDefault(); handleLinkClick(link.id); }}
+        <div className="mobile-drawer-head">
+          <span className="wordmark">
+            <AtelierMonogram size={28} />
+          </span>
+          <button
+            ref={drawerCloseBtnRef}
+            type="button"
+            className="theme-switch-btn"
+            style={{ borderColor: 'rgba(245,242,235,0.22)' }}
+            onClick={() => setIsMobileOpen(false)}
+            aria-label="Close navigation menu"
           >
-            {link.name}
+            <X size={20} aria-hidden="true" />
+          </button>
+        </div>
+
+        <nav className="mobile-drawer-links" aria-label="Mobile sections">
+          {NAV_LINKS.map((link, index) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              className={`mobile-drawer-link ${activeSection === link.id ? 'is-active' : ''}`}
+              style={{ transitionDelay: isMobileOpen ? `${0.06 * index}s` : '0s' }}
+              tabIndex={isMobileOpen ? 0 : -1}
+              onClick={(e) => {
+                e.preventDefault();
+                handleLinkClick(link.id);
+              }}
+            >
+              <span>{link.label}</span>
+              <span className="idx">0{index + 1}</span>
+            </a>
+          ))}
+        </nav>
+
+        <div className="mobile-drawer-foot">
+          <a
+            href="/Deepanshi_Chouhan_Resume.pdf"
+            download="Deepanshi_Chouhan_Resume.pdf"
+            style={{ color: 'var(--accent)' }}
+            tabIndex={isMobileOpen ? 0 : -1}
+          >
+            Download Resume (PDF) ↗
           </a>
-        ))}
+          <span>deepanshikalkhandya@gmail.com</span>
+        </div>
       </div>
     </>
   );

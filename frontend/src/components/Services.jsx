@@ -48,7 +48,6 @@
 // export default Services;
 
 
-import React from "react";
 import {
   Monitor,
   Server,

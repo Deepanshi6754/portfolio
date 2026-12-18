@@ -8,7 +8,7 @@ const SkillSchema = new mongoose.Schema({
   category: {
     type: String,
     required: true,
-    enum: ['Frontend', 'Backend', 'Database', 'Tools']
+    enum: ['Frontend', 'Backend', 'Database', 'Programming', 'Tools', 'Additional']
   },
   percentage: {
     type: Number,

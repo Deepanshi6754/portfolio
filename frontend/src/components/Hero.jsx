@@ -1,129 +1,160 @@
-import React, { useState } from 'react';
-import { Download, ArrowRight, MessageSquare, Code2, Briefcase, Star, Copy, Check } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowDownRight, ArrowUpRight, Download, MapPin } from 'lucide-react';
 import { Github, Linkedin } from './BrandIcons';
-import Typewriter from './Typewriter';
 import profileImg from '../assets/profile.png';
 
+const ROLES = [
+  'MERN Stack Developer',
+  'Full Stack Developer',
+  'React & Node.js Engineer',
+  'Final-Year CSE Student',
+];
+
 const Hero = ({ onNavigate }) => {
-  const [copied, setCopied] = useState(false);
-  const titles = ['MERN Stack Developer', 'Full Stack Developer', 'React.js Specialist', 'CSE Engineering Student'];
+  const [roleIndex, setRoleIndex] = useState(0);
 
-  const stats = [
-    { icon: <Code2 size={16} />, label: '200+ Problems', sub: 'LeetCode' },
-    { icon: <Briefcase size={16} />, label: '3+ Projects', sub: 'Deployed' },
-    { icon: <Star size={16} />, label: '8.5 CGPA', sub: 'Academic' },
-  ];
-
-  const techStack = ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JavaScript', 'Tailwind CSS'];
-
-  const handleResumeDownload = () => {
-    window.open('/resume.html', '_blank', 'noopener,noreferrer');
-  };
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText('deepanshikalkhanday@gmail.com');
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % ROLES.length);
+    }, 2800);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
-    <section id="hero" className="hero section">
-      <div className="container hero-grid">
-        <div className="hero-content reveal">
-          <div className="hero-welcome-wrapper">
-            <span className="hero-welcome">
-              <span className="hero-wave">👋</span> Welcome to my portfolio
-            </span>
-            <button 
-              className={`hero-copy-email-btn ${copied ? 'copied' : ''}`}
-              onClick={handleCopyEmail}
-              title="Click to copy email address"
-            >
-              {copied ? <Check size={14} /> : <Copy size={14} />}
-              <span>{copied ? 'Email Copied!' : 'deepanshikalkhanday@gmail.com'}</span>
-            </button>
-          </div>
+    <section id="hero" className="hero-section">
+      <div className="hero-watermark" aria-hidden="true">DC</div>
+      <div className="container">
+        {/* Top Editorial Metadata Strip */}
+        <div className="hero-meta-strip">
+          <span>REF // MERN &amp; FULL STACK DEVELOPER</span>
+          <span className="hero-status-pill">
+            <span className="status-pulse" aria-hidden="true" />
+            <MapPin size={13} aria-hidden="true" /> Shamli, IN · B.Tech CSE (2023–2027)
+          </span>
+        </div>
 
-          <h1 className="hero-name">
-            Hi, I'm <span className="gradient-text">Deepanshi</span>
-          </h1>
-
-          <div className="hero-title">
-            <span style={{ marginRight: '8px' }}>I'm a </span>
-            <span className="gradient-text">
-              <Typewriter words={titles} typingSpeed={90} deletingSpeed={45} delayBetweenWords={2200} />
-            </span>
-          </div>
-
-          <p className="hero-desc">
-            A passionate MERN Stack Developer and Computer Science Engineering student dedicated to building responsive, scalable, and user-centric web applications. I love turning creative ideas into powerful digital solutions using MongoDB, Express.js, React.js, and Node.js, while continuously learning and improving my development skills.
-          </p>
-
-          {/* Quick Tech Stack Pills */}
-          <div className="hero-tech-pills reveal reveal-delay-1">
-            {techStack.map((tech, idx) => (
-              <span key={idx} className="hero-tech-pill">
-                <span className="hero-tech-dot"></span>
-                {tech}
+        {/* Balanced 2-Column Swiss Poster Hero */}
+        <div className="hero-editorial-grid">
+          <div className="hero-copy-col">
+            <div className="hero-role-strip">
+              <span className="hero-role-rotator" aria-live="polite">
+                <span key={roleIndex} className="role-word">
+                  {ROLES[roleIndex]}
+                </span>
               </span>
-            ))}
+            </div>
+
+            <h1 className="hero-oversized-name">
+              Deepanshi
+              <span className="surname-row">
+                <span className="hero-name-rule" aria-hidden="true" />
+                <span>Chouhan</span>
+              </span>
+            </h1>
+
+            <p className="hero-statement">
+              Turning ideas into <em>meaningful</em> digital experiences.
+            </p>
+
+            <p className="hero-intro-copy">
+              Final-year B.Tech Computer Science and Engineering student at Geeta University
+              (2023–2027). I build full-stack web applications with React, Node.js, Express.js,
+              and MongoDB—from REST APIs and JWT authentication to responsive user interfaces.
+            </p>
+
+            <div className="hero-cta-row">
+              <button
+                type="button"
+                id="hero-view-work"
+                className="btn-editorial btn-editorial-primary"
+                onClick={() => onNavigate('projects')}
+                data-cursor="WORK"
+              >
+                View My Work <ArrowDownRight size={16} className="btn-arrow-icon" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                id="hero-contact-cta"
+                className="btn-editorial btn-editorial-outline"
+                onClick={() => onNavigate('contact')}
+              >
+                Contact Me <ArrowUpRight size={16} className="btn-arrow-icon" aria-hidden="true" />
+              </button>
+
+              <a
+                id="hero-download-resume"
+                href="/Deepanshi_Chouhan_Resume.pdf"
+                download="Deepanshi_Chouhan_Resume.pdf"
+                className="btn-editorial btn-editorial-outline"
+                data-cursor="PDF"
+              >
+                Download Resume <Download size={15} aria-hidden="true" />
+              </a>
+            </div>
+
+            <div className="hero-links-row">
+              <a
+                href="https://github.com/Deepanshi6754"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-social-anchor"
+              >
+                <Github size={15} /> github.com/Deepanshi6754 <ArrowUpRight size={13} />
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/deepanshichouhan"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-social-anchor"
+              >
+                <Linkedin size={15} /> linkedin.com/in/deepanshichouhan <ArrowUpRight size={13} />
+              </a>
+            </div>
           </div>
 
-          {/* Hero Stats Row */}
-          <div className="hero-stats reveal reveal-delay-1">
-            {stats.map((stat, i) => (
-              <div key={i} className="hero-stat-badge">
-                <span className="hero-stat-icon">{stat.icon}</span>
-                <div>
-                  <span className="hero-stat-label">{stat.label}</span>
-                  <span className="hero-stat-sub">{stat.sub}</span>
-                </div>
+          <div className="hero-visual-col">
+            <div className="portrait-frame">
+              <span className="portrait-frame-corner tl" aria-hidden="true" />
+              <span className="portrait-frame-corner tr" aria-hidden="true" />
+              <span className="portrait-frame-corner bl" aria-hidden="true" />
+              <span className="portrait-frame-corner br" aria-hidden="true" />
+
+              <div className="portrait-img-box">
+                <img
+                  src={profileImg}
+                  alt="Deepanshi Chouhan — MERN Stack Developer"
+                  width={480}
+                  height={520}
+                  loading="eager"
+                  decoding="async"
+                />
+                <span className="portrait-fig-tag">Fig. 01 // Portrait</span>
               </div>
-            ))}
-          </div>
 
-          <div className="hero-actions reveal reveal-delay-2">
-            <button id="hero-view-projects" className="btn btn-primary" onClick={() => onNavigate('projects')}>
-              View Projects <ArrowRight size={18} />
-            </button>
-            <button id="hero-contact" className="btn btn-secondary" onClick={() => onNavigate('contact')}>
-              Contact Me <MessageSquare size={18} />
-            </button>
-            <button id="hero-download-cv" className="btn btn-secondary" onClick={handleResumeDownload}>
-              Download CV <Download size={18} />
-            </button>
-          </div>
-
-          {/* Social links under CTA */}
-          <div className="hero-social reveal reveal-delay-3">
-            <a href="https://github.com/Deepanshi6754" target="_blank" rel="noopener noreferrer" className="social-circle-btn" aria-label="GitHub profile" title="GitHub">
-              <Github size={18} />
-            </a>
-            <a href="https://www.linkedin.com/in/deepanshichouhan" target="_blank" rel="noopener noreferrer" className="social-circle-btn" aria-label="LinkedIn profile" title="LinkedIn">
-              <Linkedin size={18} />
-            </a>
+              <div className="portrait-caption">
+                <span>Deepanshi Chouhan</span>
+                <span>Geeta University · CSE</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="hero-image-wrapper reveal reveal-delay-2">
-          <div className="hero-blob"></div>
-          <div className="hero-aura-ring"></div>
-          <div className="hero-img-card">
-            <img src={profileImg} alt="Deepanshi - MERN Stack Developer" />
-            <div className="hero-img-glow"></div>
-          </div>
+        {/* Baseline Scroll Interaction */}
+        <div className="hero-scroll-cue">
+          <button
+            type="button"
+            className="scroll-cue-btn"
+            onClick={() => onNavigate('about')}
+          >
+            <span className="scroll-cue-line" aria-hidden="true" />
+            <span>Scroll to explore story</span>
+          </button>
 
-          {/* Floating badge — top right */}
-          <div className="hero-float-badge hero-float-badge--tr glass-panel">
-            <span className="hero-float-icon">⚡</span>
-            <span className="hero-float-text">Open to Work</span>
-          </div>
-
-          {/* Floating badge — bottom left */}
-          <div className="hero-float-badge hero-float-badge--bl glass-panel">
-            <span className="hero-float-icon">🚀</span>
-            <span className="hero-float-text">MERN Stack</span>
-          </div>
+          <span className="hero-stack-echo">
+            React · Node · Express · MongoDB
+          </span>
         </div>
       </div>
     </section>
@@ -131,4 +162,3 @@ const Hero = ({ onNavigate }) => {
 };
 
 export default Hero;
-
