@@ -10,7 +10,9 @@ const FOOTER_LINKS = [
   { id: 'contact', label: 'Contact' },
 ];
 
-const Footer = ({ onNavigate }) => {
+const Footer = ({ onNavigate, profile }) => {
+  const resumeUrl = profile?.resumeUrl || '/Deepanshi_Chouhan_Resume.pdf';
+  const brandName = (profile?.name || 'Deepanshi Chouhan').toUpperCase();
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -22,7 +24,7 @@ const Footer = ({ onNavigate }) => {
           <div>
             <div className="footer-brand" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.65rem' }}>
               <AtelierMonogram size={24} />
-              <span>DEEPANSHI CHOUHAN<span style={{ color: 'var(--accent)' }}>.</span></span>
+              <span>{brandName}<span style={{ color: 'var(--accent)' }}>.</span></span>
             </div>
             <p
               style={{
@@ -50,7 +52,7 @@ const Footer = ({ onNavigate }) => {
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
             <a
-              href="/Deepanshi_Chouhan_Resume.pdf"
+              href={resumeUrl}
               download="Deepanshi_Chouhan_Resume.pdf"
               className="btn-editorial btn-editorial-primary"
               style={{ padding: '0.65rem 1.1rem' }}
@@ -71,7 +73,7 @@ const Footer = ({ onNavigate }) => {
 
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} Deepanshi Chouhan · Built with React, Node.js, Express &amp; MongoDB
+            © {new Date().getFullYear()} {profile?.name || 'Deepanshi Chouhan'} · Built with React, Node.js, Express &amp; MongoDB
           </span>
 
           <button

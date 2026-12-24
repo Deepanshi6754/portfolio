@@ -8,10 +8,12 @@ import { getApiBaseUrl } from './config/api';
 const About = lazy(() => import('./components/About'));
 const Skills = lazy(() => import('./components/Skills'));
 const Projects = lazy(() => import('./components/Projects'));
+const Services = lazy(() => import('./components/Services'));
 const Experience = lazy(() => import('./components/Experience'));
 const Certifications = lazy(() => import('./components/Certifications'));
 const Contact = lazy(() => import('./components/Contact'));
 const Footer = lazy(() => import('./components/Footer'));
+const AdminApp = lazy(() => import('./admin/AdminApp'));
 
 const FALLBACK_DATA = {
   skills: [],
@@ -120,22 +122,51 @@ const SECTION_IDS = [
 ];
 
 function App() {
+  const [pathname, setPathname] = useState(() =>
+    typeof window !== 'undefined' ? window.location.pathname : '/'
+  );
+  const isAdminRoute = pathname.startsWith('/admin');
+
+  const navigate = useCallback((to, replace = false) => {
+    if (typeof window === 'undefined') return;
+    if (replace) {
+      window.history.replaceState({}, '', to);
+    } else if (window.location.pathname !== to) {
+      window.history.pushState({}, '', to);
+    }
+    setPathname(to);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setPathname(window.location.pathname);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   const [isLoading, setIsLoading] = useState(true);
   const [isDarkTheme, setIsDarkTheme] = useState(true);
   const [activeSection, setActiveSection] = useState('hero');
 
   const [skills, setSkills] = useState(FALLBACK_DATA.skills);
   const [projects, setProjects] = useState(FALLBACK_DATA.projects);
+  const [projectsFromApi, setProjectsFromApi] = useState(false);
+  const [services, setServices] = useState([]);
   const [experiences, setExperiences] = useState(FALLBACK_DATA.experiences);
   const [certifications, setCertifications] = useState(FALLBACK_DATA.certifications);
   const [achievements, setAchievements] = useState(FALLBACK_DATA.achievements);
+  const [profile, setProfile] = useState(null);
 
   useEffect(() => {
+    if (isAdminRoute) return undefined;
     const loaderTimer = setTimeout(() => setIsLoading(false), 320);
     return () => clearTimeout(loaderTimer);
-  }, []);
+  }, [isAdminRoute]);
 
   useEffect(() => {
+    if (isAdminRoute) return undefined;
     const apiUrl = getApiBaseUrl();
     if (!apiUrl) return undefined;
 
@@ -150,9 +181,19 @@ function App() {
           'experiences',
           'certifications',
           'achievements',
+          'services',
+          'profile',
         ];
 
-        const [skillsRes, projectsRes, expRes, certsRes, achRes] = await Promise.all(
+        const [
+          skillsRes,
+          projectsRes,
+          expRes,
+          certsRes,
+          achRes,
+          servicesRes,
+          profileRes,
+        ] = await Promise.all(
           endpoints.map((ep) =>
             fetch(`${apiUrl}/${ep}`, { signal: controller.signal })
               .then((r) => (r.ok ? r.json() : null))
@@ -161,12 +202,26 @@ function App() {
         );
 
         if (Array.isArray(skillsRes) && skillsRes.length > 0) setSkills(skillsRes);
-        if (Array.isArray(projectsRes) && projectsRes.length > 0) setProjects(projectsRes);
+        if (Array.isArray(projectsRes) && projectsRes.length > 0) {
+          setProjects(projectsRes);
+          setProjectsFromApi(true);
+        }
         if (Array.isArray(expRes) && expRes.length > 0) setExperiences(expRes);
         if (Array.isArray(certsRes) && certsRes.length > 0) setCertifications(certsRes);
         if (Array.isArray(achRes) && achRes.length > 0) setAchievements(achRes);
-      } catch {
-        // Fallback data already initialized
+        if (Array.isArray(servicesRes) && servicesRes.length > 0) setServices(servicesRes);
+        if (profileRes && typeof profileRes === 'object' && !Array.isArray(profileRes)) {
+          setProfile(profileRes);
+          if (profileRes.siteTitle) {
+            document.title = profileRes.siteTitle;
+          }
+          if (profileRes.metaDescription) {
+            const metaDesc = document.querySelector('meta[name="description"]');
+            if (metaDesc) metaDesc.setAttribute('content', profileRes.metaDescription);
+          }
+        }
+      } catch (err) {
+        console.warn('Portfolio API unreachable; using fallback content.', err?.message || err);
       } finally {
         clearTimeout(timeoutId);
       }
@@ -177,18 +232,24 @@ function App() {
       clearTimeout(timeoutId);
       controller.abort();
     };
-  }, []);
+  }, [isAdminRoute]);
 
   const toggleTheme = useCallback(() => {
     setIsDarkTheme((prev) => !prev);
   }, []);
 
   useEffect(() => {
+    if (isAdminRoute) {
+      document.body.classList.remove('light-theme');
+      return;
+    }
     document.body.classList.toggle('light-theme', !isDarkTheme);
-  }, [isDarkTheme]);
+  }, [isDarkTheme, isAdminRoute]);
 
   // Observe both initial and lazy-mounted .reveal-item nodes + track active section
   useEffect(() => {
+    if (isAdminRoute) return undefined;
+
     const revealVisibleInViewport = () => {
       const thresholdY = window.innerHeight + 120;
       document.querySelectorAll('.reveal-item:not(.is-visible)').forEach((el) => {
@@ -258,7 +319,7 @@ function App() {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', revealVisibleInViewport);
     };
-  }, [isLoading]);
+  }, [isLoading, isAdminRoute]);
 
   const navigateToSection = useCallback((id) => {
     const el = document.getElementById(id);
@@ -268,6 +329,30 @@ function App() {
       window.scrollTo({ top, behavior: 'smooth' });
     }
   }, []);
+
+  if (isAdminRoute) {
+    return (
+      <Suspense
+        fallback={
+          <div
+            style={{
+              minHeight: '100vh',
+              background: '#0E1218',
+              color: '#F2EFE9',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontFamily: 'Inter, system-ui, sans-serif',
+            }}
+          >
+            Loading Admin Panel…
+          </div>
+        }
+      >
+        <AdminApp pathname={pathname} onNavigate={navigate} />
+      </Suspense>
+    );
+  }
 
   return (
     <>
@@ -286,22 +371,23 @@ function App() {
       />
 
       <main id="main-content" tabIndex={-1}>
-        <Hero onNavigate={navigateToSection} />
+        <Hero onNavigate={navigateToSection} profile={profile} />
         <Suspense fallback={null}>
-          <About />
+          <About profile={profile} />
           <Skills skills={skills} />
-          <Projects projects={projects} />
+          <Projects projects={projects} useApiData={projectsFromApi} />
+          <Services services={services} />
           <Experience experiences={experiences} />
           <Certifications
             certifications={certifications}
             achievements={achievements}
           />
-          <Contact />
+          <Contact profile={profile} />
         </Suspense>
       </main>
 
       <Suspense fallback={null}>
-        <Footer onNavigate={navigateToSection} />
+        <Footer onNavigate={navigateToSection} profile={profile} />
       </Suspense>
     </>
   );

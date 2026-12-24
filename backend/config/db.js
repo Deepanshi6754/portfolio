@@ -8,7 +8,10 @@ const connectDB = async () => {
   }
 
   const conn = await mongoose.connect(uri);
-  console.log(`MongoDB Connected: ${conn.connection.host}`);
+  console.log(`MongoDB Connected: ${conn.connection.host} (db: ${conn.connection.name})`);
+  if (conn.connection.name === 'test') {
+    console.warn('WARNING: Connected to default "test" database. Include your target database name (e.g., /portfolioDB) in MONGO_URI.');
+  }
   return conn;
 };
 

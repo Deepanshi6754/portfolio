@@ -10,8 +10,23 @@ const ROLES = [
   'Final-Year CSE Student',
 ];
 
-const Hero = ({ onNavigate }) => {
+const Hero = ({ onNavigate, profile }) => {
   const [roleIndex, setRoleIndex] = useState(0);
+
+  const githubUrl = profile?.githubUrl || 'https://github.com/Deepanshi6754';
+  const linkedinUrl = profile?.linkedinUrl || 'https://www.linkedin.com/in/deepanshichouhan';
+  const resumeUrl = profile?.resumeUrl || '/Deepanshi_Chouhan_Resume.pdf';
+  const portraitSrc = profile?.profileImage || profileImg;
+  const fullName = (profile?.name || 'Deepanshi Chouhan').trim();
+  const nameParts = fullName.split(/\s+/);
+  const firstName = nameParts[0] || 'Deepanshi';
+  const lastName = nameParts.slice(1).join(' ') || 'Chouhan';
+  const locationText = profile?.location
+    ? `${profile.location} · B.Tech CSE (2023–2027)`
+    : 'Shamli, IN · B.Tech CSE (2023–2027)';
+  const introText =
+    profile?.about ||
+    'Final-year B.Tech Computer Science and Engineering student at Geeta University (2023–2027). I build full-stack web applications with React, Node.js, Express.js, and MongoDB—from REST APIs and JWT authentication to responsive user interfaces.';
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -29,7 +44,7 @@ const Hero = ({ onNavigate }) => {
           <span>REF // MERN &amp; FULL STACK DEVELOPER</span>
           <span className="hero-status-pill">
             <span className="status-pulse" aria-hidden="true" />
-            <MapPin size={13} aria-hidden="true" /> Shamli, IN · B.Tech CSE (2023–2027)
+            <MapPin size={13} aria-hidden="true" /> {locationText}
           </span>
         </div>
 
@@ -45,22 +60,24 @@ const Hero = ({ onNavigate }) => {
             </div>
 
             <h1 className="hero-oversized-name">
-              Deepanshi
+              {firstName}
               <span className="surname-row">
                 <span className="hero-name-rule" aria-hidden="true" />
-                <span>Chouhan</span>
+                <span>{lastName}</span>
               </span>
             </h1>
 
             <p className="hero-statement">
-              Turning ideas into <em>meaningful</em> digital experiences.
+              {profile?.headline ? (
+                profile.headline
+              ) : (
+                <>
+                  Turning ideas into <em>meaningful</em> digital experiences.
+                </>
+              )}
             </p>
 
-            <p className="hero-intro-copy">
-              Final-year B.Tech Computer Science and Engineering student at Geeta University
-              (2023–2027). I build full-stack web applications with React, Node.js, Express.js,
-              and MongoDB—from REST APIs and JWT authentication to responsive user interfaces.
-            </p>
+            <p className="hero-intro-copy">{introText}</p>
 
             <div className="hero-cta-row">
               <button
@@ -84,7 +101,7 @@ const Hero = ({ onNavigate }) => {
 
               <a
                 id="hero-download-resume"
-                href="/Deepanshi_Chouhan_Resume.pdf"
+                href={resumeUrl}
                 download="Deepanshi_Chouhan_Resume.pdf"
                 className="btn-editorial btn-editorial-outline"
                 data-cursor="PDF"
@@ -95,21 +112,21 @@ const Hero = ({ onNavigate }) => {
 
             <div className="hero-links-row">
               <a
-                href="https://github.com/Deepanshi6754"
+                href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hero-social-anchor"
               >
-                <Github size={15} /> github.com/Deepanshi6754 <ArrowUpRight size={13} />
+                <Github size={15} /> {githubUrl.replace(/^https?:\/\//i, '').replace(/\/$/, '')} <ArrowUpRight size={13} />
               </a>
 
               <a
-                href="https://www.linkedin.com/in/deepanshichouhan"
+                href={linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hero-social-anchor"
               >
-                <Linkedin size={15} /> linkedin.com/in/deepanshichouhan <ArrowUpRight size={13} />
+                <Linkedin size={15} /> {linkedinUrl.replace(/^https?:\/\//i, '').replace(/\/$/, '')} <ArrowUpRight size={13} />
               </a>
             </div>
           </div>
@@ -123,8 +140,8 @@ const Hero = ({ onNavigate }) => {
 
               <div className="portrait-img-box">
                 <img
-                  src={profileImg}
-                  alt="Deepanshi Chouhan — MERN Stack Developer"
+                  src={portraitSrc}
+                  alt={`${fullName} — MERN Stack Developer`}
                   width={480}
                   height={520}
                   loading="eager"
@@ -134,7 +151,7 @@ const Hero = ({ onNavigate }) => {
               </div>
 
               <div className="portrait-caption">
-                <span>Deepanshi Chouhan</span>
+                <span>{fullName}</span>
                 <span>Geeta University · CSE</span>
               </div>
             </div>

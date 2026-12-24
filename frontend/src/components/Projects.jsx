@@ -11,9 +11,10 @@ const CURATED_PROJECTS = [
     category: 'MERN E-Commerce',
     role: 'Full Stack Developer',
     image: '/projects/zenith.png',
-    alt: 'Zenith full-stack e-commerce storefront and shopping cart preview',
+    width: 1280,
+    height: 800,
+    alt: 'Zenith full-stack e-commerce homepage with search, promo rewards, and AI support',
     displayUrl: 'zenith-ashy-eight.vercel.app',
-    hoverLabel: '01 · Storefront & Cart UI',
     description:
       'Built end-to-end to solve multi-step online storefront management—supporting product discovery, persistent cart state, order checkout, and authenticated customer accounts.',
     highlights: [
@@ -37,10 +38,11 @@ const CURATED_PROJECTS = [
     title: 'RecipeHub — Recipe Sharing Platform',
     category: 'Full Stack CRUD + Auth',
     role: 'Full Stack Developer',
-    image: '/projects/recipe.png',
-    alt: 'RecipeHub recipe discovery grid and filter interface',
+    image: '/projects/recipehub.png',
+    width: 1280,
+    height: 800,
+    alt: 'RecipeHub (GourmetCraft) homepage with recipe search and recipe of the day',
     displayUrl: 'recipe-sharing-plateform.vercel.app',
-    hoverLabel: '02 · Authenticated CRUD Platform',
     description:
       'Created a centralized web platform for home cooks to publish, organize, search, and update personal recipes with account-level ownership and persistent storage.',
     highlights: [
@@ -65,9 +67,10 @@ const CURATED_PROJECTS = [
     category: 'Real-Time Messaging',
     role: 'Full Stack Developer',
     image: '/projects/kimichat.png',
-    alt: 'KimiChat real-time messaging workspace preview',
+    width: 1280,
+    height: 800,
+    alt: 'KimiChat AI-powered chat platform landing screen',
     displayUrl: 'kimichat.vercel.app',
-    hoverLabel: '03 · Real-Time Chat + AI Integration',
     description:
       'Engineered to deliver low-latency browser messaging—combining real-time Socket.IO room communication, authenticated user sessions, and AI-assisted chat support.',
     highlights: [
@@ -84,43 +87,170 @@ const CURATED_PROJECTS = [
     githubUrl: 'https://github.com/Deepanshi6754/kimichat',
     liveUrl: 'https://kimichat.vercel.app/',
   },
+  {
+    key: 'fooddelight',
+    number: '04',
+    isReversed: true, // Content LEFT, Image RIGHT
+    title: 'FoodDelight — Full-Stack Food Delivery Platform',
+    category: 'Food Delivery',
+    role: 'Full Stack Developer',
+    image: '/projects/food-delight.png',
+    width: 1280,
+    height: 800,
+    alt: 'FoodDelight full-stack food delivery homepage with search and cuisine browsing',
+    displayUrl: 'food-delivery-system-seven-omega.vercel.app',
+    description:
+      'A full-stack food delivery platform that allows users to browse food, place orders, make payments and track orders in real time.',
+    highlights: [
+      'User authentication',
+      'Food browsing and ordering',
+      'Cart and order management',
+      'Razorpay payments',
+      'Cash on Delivery',
+      'Real-time order tracking',
+    ],
+    architecture: [
+      'React, Vite, React Router, and Redux Toolkit frontend managing browsing, cart, and order views',
+      'Node.js and Express.js REST APIs with JWT authentication and Mongoose data models',
+      'Socket.IO real-time order tracking paired with Razorpay and Cash on Delivery flows',
+    ],
+    technologies: [
+      'React',
+      'Vite',
+      'Redux Toolkit',
+      'React Router',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Mongoose',
+      'Socket.IO',
+      'JWT',
+      'Razorpay',
+    ],
+    githubUrl: 'https://github.com/Deepanshi6754/Food_Delivery_System',
+    liveUrl: 'https://food-delivery-system-seven-omega.vercel.app/',
+  },
+  {
+    key: 'liveaudition',
+    number: '05',
+    isReversed: false, // Image LEFT, Content RIGHT
+    title: 'Live Audition — Real-Time Auction Marketplace',
+    category: 'Auction Marketplace',
+    role: 'Full Stack Developer',
+    image: '/projects/live-audition.png',
+    width: 1280,
+    height: 800,
+    alt: 'Live Audition real-time auction marketplace homepage and live trading console',
+    displayUrl: 'github.com/Deepanshi6754/liveaudition',
+    description:
+      'A full-stack auction marketplace where sellers can list products and bidders can participate in real-time auctions.',
+    highlights: [
+      'Bidder and seller authentication',
+      'Seller verification',
+      'Auction and item management',
+      'Real-time bidding',
+      'Auction scheduling',
+      'Winner selection',
+      'Payments and order management',
+      'Notifications and admin dashboard',
+    ],
+    architecture: [
+      'React and Redux Toolkit interface for auction listings, bidding, and admin dashboard',
+      'Node.js, Express.js, and MongoDB backend supporting seller verification and order flows',
+      'Socket.IO real-time bidding paired with BullMQ automated auction scheduling',
+    ],
+    technologies: [
+      'React',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Socket.IO',
+      'BullMQ',
+      'Redux Toolkit',
+    ],
+    githubUrl: 'https://github.com/Deepanshi6754/liveaudition',
+    liveUrl: null,
+  },
 ];
 
-const Projects = ({ projects = [] }) => {
+const normalizeHost = (url) => {
+  if (!url || typeof url !== 'string' || url === '#') return '';
+  try {
+    const parsed = new URL(url);
+    return `${parsed.hostname}${parsed.pathname === '/' ? '' : parsed.pathname}`;
+  } catch {
+    return url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  }
+};
+
+const findCuratedFallback = (project) => {
+  const t = (project?.title || '').toLowerCase();
+  return CURATED_PROJECTS.find(
+    (curated) =>
+      t.includes(curated.key) ||
+      (curated.key === 'recipe' && t.includes('recipe')) ||
+      (curated.key === 'fooddelight' && t.includes('food')) ||
+      (curated.key === 'liveaudition' && t.includes('audition'))
+  );
+};
+
+const Projects = ({ projects = [], useApiData = false }) => {
   const [imgErrors, setImgErrors] = useState({});
   const [activeTabs, setActiveTabs] = useState({});
 
   const showcaseProjects = useMemo(() => {
-    if (!Array.isArray(projects) || projects.length === 0) return CURATED_PROJECTS;
+    if (!useApiData || !Array.isArray(projects) || projects.length === 0) {
+      return CURATED_PROJECTS;
+    }
 
-    return CURATED_PROJECTS.map((curated) => {
-      const match = projects.find((p) => {
-        const t = (p?.title || '').toLowerCase();
-        return (
-          t.includes(curated.key) ||
-          (curated.key === 'recipe' && t.includes('recipe'))
-        );
-      });
+    return projects.map((item, idx) => {
+      const curated = findCuratedFallback(item);
+      const validGithub =
+        item.githubUrl && item.githubUrl !== '#' ? item.githubUrl : curated?.githubUrl || '';
+      const validLive =
+        item.liveUrl && item.liveUrl !== '#' ? item.liveUrl : null;
+      const imageSrc = item.image || curated?.image || '';
+      const key = item._id || curated?.key || `project-${idx + 1}`;
 
-      if (!match) return curated;
+      const highlights =
+        Array.isArray(item.highlights) && item.highlights.length > 0
+          ? item.highlights
+          : curated?.highlights || [];
+      const architecture =
+        Array.isArray(item.architecture) && item.architecture.length > 0
+          ? item.architecture
+          : curated?.architecture || highlights;
+
       return {
-        ...curated,
-        description: match.description || curated.description,
+        key,
+        number: String(idx + 1).padStart(2, '0'),
+        isReversed: idx % 2 === 1,
+        title: item.title || curated?.title || `Project ${idx + 1}`,
+        category: item.category || curated?.category || 'Full Stack Project',
+        role: item.role || curated?.role || 'Full Stack Developer',
+        image: imageSrc,
+        width: 1280,
+        height: 800,
+        alt: item.title
+          ? `${item.title} application screenshot`
+          : curated?.alt || 'Project screenshot',
+        displayUrl:
+          normalizeHost(validLive) ||
+          normalizeHost(validGithub) ||
+          curated?.displayUrl ||
+          'github.com',
+        description: item.description || curated?.description || '',
+        highlights,
+        architecture,
         technologies:
-          Array.isArray(match.technologies) && match.technologies.length > 0
-            ? match.technologies
-            : curated.technologies,
-        githubUrl:
-          match.githubUrl && match.githubUrl !== '#'
-            ? match.githubUrl
-            : curated.githubUrl,
-        liveUrl:
-          match.liveUrl && match.liveUrl !== '#'
-            ? match.liveUrl
-            : curated.liveUrl,
+          Array.isArray(item.technologies) && item.technologies.length > 0
+            ? item.technologies
+            : curated?.technologies || [],
+        githubUrl: validGithub,
+        liveUrl: validLive,
       };
     });
-  }, [projects]);
+  }, [projects, useApiData]);
 
   const handleImgError = (key) => {
     setImgErrors((prev) => ({ ...prev, [key]: true }));
@@ -140,10 +270,12 @@ const Projects = ({ projects = [] }) => {
         justifyContent: 'center',
         gap: '0.75rem',
         color: 'var(--ink-on-navy-muted)',
+        padding: '1.5rem',
+        textAlign: 'center',
       }}
     >
-      <Code2 size={42} style={{ color: 'var(--accent)' }} aria-hidden="true" />
-      <span style={{ fontFamily: 'var(--font-heading)', fontSize: '0.875rem', fontWeight: 600 }}>
+      <Code2 size={38} style={{ color: 'var(--accent)' }} aria-hidden="true" />
+      <span style={{ fontFamily: 'var(--font-heading)', fontSize: '0.9rem', fontWeight: 600 }}>
         {title}
       </span>
     </div>
@@ -164,8 +296,8 @@ const Projects = ({ projects = [] }) => {
             Projects built from <span className="serif-italic">concept</span> to deployment
           </h2>
           <p className="projects-band-lead">
-            Three full-stack web applications showcasing REST API architecture, MongoDB data
-            modeling, JWT authentication, and responsive React interfaces.
+            Five full-stack web applications showcasing REST API architecture, MongoDB data
+            modeling, JWT authentication, real-time Socket.IO workflows, and responsive React interfaces.
           </p>
         </div>
 
@@ -174,6 +306,7 @@ const Projects = ({ projects = [] }) => {
             const currentTab = activeTabs[project.key] || 'features';
             const bullets =
               currentTab === 'architecture' ? project.architecture : project.highlights;
+            const hasLiveDemo = Boolean(project.liveUrl);
 
             return (
               <article
@@ -184,14 +317,7 @@ const Projects = ({ projects = [] }) => {
               >
                 {/* Media column is always first in DOM so mobile consistently stacks Image -> Content */}
                 <div className="project-media-col">
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project-browser-frame"
-                    data-cursor="LIVE"
-                    aria-label={`Open ${project.title} live demo`}
-                  >
+                  <div className="project-browser-frame">
                     <div className="browser-chrome">
                       <div className="browser-dots" aria-hidden="true">
                         <span />
@@ -202,12 +328,12 @@ const Projects = ({ projects = [] }) => {
                     </div>
 
                     <div className="project-img-viewport">
-                      {!imgErrors[project.key] ? (
+                      {project.image && !imgErrors[project.key] ? (
                         <img
                           src={project.image}
                           alt={project.alt}
-                          width={1024}
-                          height={1024}
+                          width={project.width}
+                          height={project.height}
                           loading="lazy"
                           decoding="async"
                           onError={() => handleImgError(project.key)}
@@ -215,12 +341,8 @@ const Projects = ({ projects = [] }) => {
                       ) : (
                         renderFallback(project.title)
                       )}
-                      <div className="project-hover-bar">
-                        <span>{project.hoverLabel}</span>
-                        <span>Open Live App ↗</span>
-                      </div>
                     </div>
-                  </a>
+                  </div>
                 </div>
 
                 <div className="project-copy-col">
@@ -277,21 +399,25 @@ const Projects = ({ projects = [] }) => {
                   </div>
 
                   <div className="project-cta-links">
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-editorial btn-editorial-primary"
-                      data-cursor="OPEN"
-                    >
-                      Live Demo{' '}
-                      <ArrowUpRight size={15} className="btn-arrow-icon" aria-hidden="true" />
-                    </a>
+                    {hasLiveDemo && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-editorial btn-editorial-primary"
+                        data-cursor="OPEN"
+                      >
+                        Live Demo{' '}
+                        <ArrowUpRight size={15} className="btn-arrow-icon" aria-hidden="true" />
+                      </a>
+                    )}
                     <a
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-editorial btn-editorial-navy"
+                      className={`btn-editorial ${
+                        hasLiveDemo ? 'btn-editorial-navy' : 'btn-editorial-primary'
+                      }`}
                       data-cursor="CODE"
                     >
                       <Github size={15} aria-hidden="true" /> GitHub Repository

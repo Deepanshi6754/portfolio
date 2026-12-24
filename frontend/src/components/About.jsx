@@ -23,7 +23,7 @@ const FACTS = [
   { label: 'Focus', value: 'MERN & Full Stack Development' },
 ];
 
-const About = () => {
+const About = ({ profile }) => {
   return (
     <section id="about" className="section-block">
       <div className="container">
@@ -37,7 +37,7 @@ const About = () => {
         <div className="about-spread">
           <div className="reveal-item">
             <h2 className="about-lead-quote">
-              I am Deepanshi Chouhan, a final-year B.Tech CSE student focused on{' '}
+              I am {profile?.name || 'Deepanshi Chouhan'}, a final-year B.Tech CSE student focused on{' '}
               <em>practical, dependable</em> full-stack web development.
             </h2>
 

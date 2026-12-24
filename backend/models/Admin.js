@@ -13,6 +13,11 @@ const AdminSchema = new mongoose.Schema({
     required: [true, 'Please add a password'],
     minlength: 6
   },
+  role: {
+    type: String,
+    enum: ['admin'],
+    default: 'admin'
+  },
   createdAt: {
     type: Date,
     default: Date.now

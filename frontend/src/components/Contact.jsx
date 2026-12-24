@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ArrowUpRight, Check, CheckCircle2, AlertCircle, Copy, Send } from 'lucide-react';
 import { Github, Linkedin } from './BrandIcons';
 import { getApiBaseUrl } from '../config/api';
@@ -6,7 +6,13 @@ import { getApiBaseUrl } from '../config/api';
 const EMAIL_ADDRESS = 'deepanshikalkhandya@gmail.com';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-const Contact = () => {
+const Contact = ({ profile }) => {
+  const emailAddress = profile?.email || EMAIL_ADDRESS;
+  const githubUrl = profile?.githubUrl || 'https://github.com/Deepanshi6754';
+  const linkedinUrl = profile?.linkedinUrl || 'https://www.linkedin.com/in/deepanshichouhan/';
+  const locationLabel = profile?.location || 'Shamli, Uttar Pradesh, India';
+  const availabilityLabel = profile?.availability || 'Open for Opportunities';
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -17,6 +23,38 @@ const Contact = () => {
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
   const [feedback, setFeedback] = useState('');
   const [copied, setCopied] = useState(false);
+  const [apiState, setApiState] = useState(() =>
+    getApiBaseUrl() ? 'checking' : 'unconfigured'
+  ); // checking | online | offline | unconfigured
+
+  useEffect(() => {
+    const apiUrl = getApiBaseUrl();
+    if (!apiUrl) return undefined;
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 4000);
+
+    fetch(`${apiUrl}/health`, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && data.status === 'ok' && data.dbConnected) {
+          setApiState('online');
+        } else {
+          setApiState('offline');
+        }
+      })
+      .catch(() => {
+        setApiState('offline');
+      })
+      .finally(() => {
+        clearTimeout(timeoutId);
+      });
+
+    return () => {
+      clearTimeout(timeoutId);
+      controller.abort();
+    };
+  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -30,10 +68,10 @@ const Contact = () => {
   const handleCopyEmail = async () => {
     try {
       if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(EMAIL_ADDRESS);
+        await navigator.clipboard.writeText(emailAddress);
       } else {
         const tempInput = document.createElement('input');
-        tempInput.value = EMAIL_ADDRESS;
+        tempInput.value = emailAddress;
         document.body.appendChild(tempInput);
         tempInput.select();
         document.execCommand('copy');
@@ -69,6 +107,8 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (status === 'sending') return;
+
     const validationError = validateForm();
     if (validationError) {
       setStatus('error');
@@ -80,7 +120,7 @@ const Contact = () => {
     if (!apiUrl) {
       setStatus('error');
       setFeedback(
-        `Backend API URL is not configured in this deployment. Please email me directly at ${EMAIL_ADDRESS}.`
+        `Unable to send right now because the backend API URL is not configured. Please email me directly at ${emailAddress}.`
       );
       return;
     }
@@ -89,7 +129,7 @@ const Contact = () => {
     setFeedback('');
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 8000);
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
 
     try {
       const response = await fetch(`${apiUrl}/contact`, {
@@ -107,11 +147,9 @@ const Contact = () => {
 
       const data = await response.json().catch(() => ({}));
 
-      if (response.ok) {
+      if (response.ok && data.success) {
         setStatus('success');
-        setFeedback(
-          data.message || 'Thank you — your message has been received.'
-        );
+        setFeedback('Your message has been sent successfully!');
         setFormData({ name: '', email: '', subject: '', message: '', website: '' });
       } else {
         setStatus('error');
@@ -122,7 +160,7 @@ const Contact = () => {
     } catch {
       setStatus('error');
       setFeedback(
-        `Could not reach the server. You can email me directly at ${EMAIL_ADDRESS}.`
+        `Could not reach the server. Please try again or email me directly at ${emailAddress}.`
       );
     } finally {
       clearTimeout(timeoutId);
@@ -136,7 +174,7 @@ const Contact = () => {
           <span className="section-kicker">
             <span className="section-kicker-num">06 //</span> Contact
           </span>
-          <span className="section-kicker">Open for Opportunities</span>
+          <span className="section-kicker">{availabilityLabel}</span>
         </div>
 
         <div className="contact-layout">
@@ -154,8 +192,8 @@ const Contact = () => {
               <div className="contact-direct-row">
                 <span className="contact-direct-label">Email</span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-                  <a href={`mailto:${EMAIL_ADDRESS}`} className="contact-direct-value">
-                    {EMAIL_ADDRESS} <ArrowUpRight size={14} aria-hidden="true" />
+                  <a href={`mailto:${emailAddress}`} className="contact-direct-value">
+                    {emailAddress} <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
                   <button
                     type="button"
@@ -182,30 +220,30 @@ const Contact = () => {
               <div className="contact-direct-row">
                 <span className="contact-direct-label">GitHub</span>
                 <a
-                  href="https://github.com/Deepanshi6754"
+                  href={githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="contact-direct-value"
                 >
-                  <Github size={15} aria-hidden="true" /> github.com/Deepanshi6754 <ArrowUpRight size={14} aria-hidden="true" />
+                  <Github size={15} aria-hidden="true" /> {githubUrl.replace(/^https?:\/\//i, '').replace(/\/$/, '')} <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </div>
 
               <div className="contact-direct-row">
                 <span className="contact-direct-label">LinkedIn</span>
                 <a
-                  href="https://www.linkedin.com/in/deepanshichouhan/"
+                  href={linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="contact-direct-value"
                 >
-                  <Linkedin size={15} aria-hidden="true" /> linkedin.com/in/deepanshichouhan <ArrowUpRight size={14} aria-hidden="true" />
+                  <Linkedin size={15} aria-hidden="true" /> {linkedinUrl.replace(/^https?:\/\//i, '').replace(/\/$/, '')} <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </div>
 
               <div className="contact-direct-row">
                 <span className="contact-direct-label">Location</span>
-                <span className="contact-direct-value">Shamli, Uttar Pradesh, India</span>
+                <span className="contact-direct-value">{locationLabel}</span>
               </div>
             </div>
           </div>
@@ -213,7 +251,15 @@ const Contact = () => {
           <div className="contact-form-box reveal-item">
             <div className="contact-form-header">
               <span>Direct Inquiry</span>
-              <span>MongoDB + API Connected</span>
+              <span>
+                {apiState === 'online'
+                  ? 'API & Database Ready'
+                  : apiState === 'checking'
+                  ? 'Checking API...'
+                  : apiState === 'unconfigured'
+                  ? 'Email Directly'
+                  : 'API Unavailable'}
+              </span>
             </div>
 
             <form onSubmit={handleSubmit} className="editorial-form" noValidate>

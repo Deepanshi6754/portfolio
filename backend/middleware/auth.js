@@ -14,10 +14,17 @@ const protect = async (req, res, next) => {
       }
 
       const decoded = jwt.verify(token, getJwtSecret());
+      if (decoded.role && decoded.role !== 'admin') {
+        return res.status(403).json({ message: 'Forbidden: admin access required' });
+      }
       req.admin = await Admin.findById(decoded.id).select('-password');
 
       if (!req.admin) {
         return res.status(401).json({ message: 'Not authorized, admin user not found' });
+      }
+
+      if (req.admin.role && req.admin.role !== 'admin') {
+        return res.status(403).json({ message: 'Forbidden: admin access required' });
       }
 
       return next();

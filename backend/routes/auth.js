@@ -23,15 +23,16 @@ const generateToken = (id) => {
 // @access  Public (rate-limited)
 router.post('/login', loginLimiter, async (req, res) => {
   try {
-    const { username, password } = req.body || {};
+    const rawIdentifier = req.body?.username ?? req.body?.email;
+    const password = req.body?.password;
 
-    if (typeof username !== 'string' || typeof password !== 'string') {
-      return res.status(400).json({ message: 'Please provide valid username and password strings' });
+    if (typeof rawIdentifier !== 'string' || typeof password !== 'string') {
+      return res.status(400).json({ message: 'Please provide valid username/email and password strings' });
     }
 
-    const cleanUser = username.trim();
+    const cleanUser = rawIdentifier.trim();
     if (!cleanUser || !password) {
-      return res.status(400).json({ message: 'Please provide username and password' });
+      return res.status(400).json({ message: 'Please provide username/email and password' });
     }
 
     const admin = await Admin.findOne({ username: cleanUser });
@@ -43,6 +44,7 @@ router.post('/login', loginLimiter, async (req, res) => {
         admin: {
           id: admin._id,
           username: admin.username,
+          role: admin.role || 'admin',
         },
       });
     }
