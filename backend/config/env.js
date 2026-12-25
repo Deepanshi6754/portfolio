@@ -21,13 +21,20 @@ function getJwtSecret() {
 }
 
 function getAllowedOrigins() {
-  const origins = new Set(['https://deepanshi-portfolio.vercel.app']);
+  const origins = new Set([
+    'https://deepanshi-portfolio.vercel.app',
+    'https://portfolio-mu-two-ejdsq0fldg.vercel.app',
+  ]);
 
-  const envSources = [process.env.FRONTEND_URL, process.env.ALLOWED_ORIGINS].filter(Boolean);
+  const envSources = [
+    process.env.FRONTEND_URL,
+    process.env.ALLOWED_ORIGINS,
+    process.env.CORS_ORIGINS,
+  ].filter(Boolean);
   for (const raw of envSources) {
     raw
       .split(',')
-      .map((s) => s.trim().replace(/\/+$/, ''))
+      .map((s) => s.trim().replace(/^['"]|['"]$/g, '').replace(/\/+$/, ''))
       .filter(Boolean)
       .forEach((origin) => origins.add(origin));
   }
