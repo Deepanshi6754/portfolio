@@ -165,40 +165,65 @@ router.post('/contact', contactLimiter, async (req, res) => {
 
     const savedContact = await newContact.save();
 
-    // Trigger optional email notification if SMTP is configured
+    // Trigger email notification if SMTP is configured
+    let emailSent = false;
     try {
-      if (process.env.SMTP_HOST && process.env.SMTP_USER) {
+      if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
         const nodemailer = require('nodemailer');
         const transporter = nodemailer.createTransport({
           host: process.env.SMTP_HOST,
           port: Number(process.env.SMTP_PORT) || 587,
           secure: process.env.SMTP_SECURE === 'true',
+          connectionTimeout: 5000,
+          greetingTimeout: 5000,
+          socketTimeout: 5000,
           auth: {
             user: process.env.SMTP_USER,
             pass: process.env.SMTP_PASS,
           },
         });
 
+        const escapeHtml = (str) =>
+          String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+
         const safeName = name.replace(/[\r\n"]/g, '');
         const safeSubject = subject.replace(/[\r\n]/g, ' ');
+        const recipient =
+          process.env.NOTIFICATION_EMAIL || 'deepanshikalkhandya@gmail.com';
+
         const mailOptions = {
-          from: process.env.SMTP_USER,
+          from: `"Portfolio Contact" <${process.env.SMTP_USER}>`,
           replyTo: `"${safeName}" <${email}>`,
-          to: process.env.NOTIFICATION_EMAIL || process.env.SMTP_USER,
+          to: recipient,
           subject: `Portfolio Contact: ${safeSubject}`,
           text: `New portfolio contact submission:\n\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}`,
+          html: `
+            <div style="font-family: Inter, Arial, sans-serif; max-width: 600px; color: #111827;">
+              <h2 style="margin-bottom: 12px; color: #E26347;">New Portfolio Inquiry</h2>
+              <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+              <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+              <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
+              <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 16px 0;" />
+              <p style="white-space: pre-wrap; line-height: 1.6;">${escapeHtml(message)}</p>
+            </div>
+          `,
         };
 
-        transporter.sendMail(mailOptions).catch((mailErr) => {
-          console.warn('Mail sending failed:', mailErr.message);
-        });
+        await transporter.sendMail(mailOptions);
+        emailSent = true;
       }
-    } catch (mailLoaderErr) {
-      console.warn('Nodemailer failed to initialize:', mailLoaderErr.message);
+    } catch (mailErr) {
+      console.warn('Mail sending failed:', mailErr.message);
     }
 
     return res.status(201).json({
       success: true,
+      emailSent,
       message: 'Your message has been sent successfully!',
       data: {
         id: savedContact._id,

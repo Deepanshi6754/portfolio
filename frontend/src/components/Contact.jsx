@@ -5,6 +5,9 @@ import { getApiBaseUrl } from '../config/api';
 
 const EMAIL_ADDRESS = 'deepanshikalkhandya@gmail.com';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/deepanshikalkhandya@gmail.com';
+const SUCCESS_MESSAGE =
+  "Thank you! Your message has been sent successfully. I'll get back to you soon.";
 
 const Contact = ({ profile }) => {
   const emailAddress = profile?.email || EMAIL_ADDRESS;
@@ -105,9 +108,73 @@ const Contact = ({ profile }) => {
     return null;
   };
 
+  const saveCopyToBackendAsync = (payload) => {
+    const apiUrl = getApiBaseUrl();
+    if (!apiUrl) return;
+
+    // Optional background copy to MongoDB; never blocks or gates FormSubmit email delivery
+    fetch(`${apiUrl}/contact`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }).catch(() => {});
+  };
+
+  const sendViaFormSubmit = async (payload) => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+    try {
+      const res = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        signal: controller.signal,
+        body: JSON.stringify({
+          name: payload.name,
+          email: payload.email,
+          subject: payload.subject,
+          message: payload.message,
+          _subject: 'Portfolio Contact – New Job Opportunity / Inquiry',
+          _replyto: payload.email,
+          _captcha: 'false',
+          _template: 'table',
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      const confirmed = res.ok && (data.success === true || data.success === 'true');
+
+      return {
+        ok: confirmed,
+        message: data?.message || '',
+      };
+    } catch (err) {
+      return {
+        ok: false,
+        message:
+          err?.name === 'AbortError'
+            ? 'Email request timed out. Please try again.'
+            : 'Network error while sending your message. Please try again.',
+      };
+    } finally {
+      clearTimeout(timeoutId);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (status === 'sending') return;
+
+    // Respect honeypot silently without sending email
+    if (formData.website && formData.website.trim().length > 0) {
+      setStatus('success');
+      setFeedback(SUCCESS_MESSAGE);
+      setFormData({ name: '', email: '', subject: '', message: '', website: '' });
+      return;
+    }
 
     const validationError = validateForm();
     if (validationError) {
@@ -116,55 +183,35 @@ const Contact = ({ profile }) => {
       return;
     }
 
-    const apiUrl = getApiBaseUrl();
-    if (!apiUrl) {
-      setStatus('error');
-      setFeedback(
-        `Unable to send right now because the backend API URL is not configured. Please email me directly at ${emailAddress}.`
-      );
-      return;
-    }
+    const payload = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      subject: formData.subject.trim(),
+      message: formData.message.trim(),
+      website: formData.website,
+    };
 
     setStatus('sending');
     setFeedback('');
 
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 10000);
+    // Fire optional backend MongoDB save in parallel without waiting for it
+    saveCopyToBackendAsync(payload);
 
-    try {
-      const response = await fetch(`${apiUrl}/contact`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: controller.signal,
-        body: JSON.stringify({
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          subject: formData.subject.trim(),
-          message: formData.message.trim(),
-          website: formData.website,
-        }),
-      });
+    // Primary and independent email delivery directly via FormSubmit
+    const result = await sendViaFormSubmit(payload);
 
-      const data = await response.json().catch(() => ({}));
-
-      if (response.ok && data.success) {
-        setStatus('success');
-        setFeedback('Your message has been sent successfully!');
-        setFormData({ name: '', email: '', subject: '', message: '', website: '' });
-      } else {
-        setStatus('error');
-        setFeedback(
-          data.message || 'Unable to send your message right now. Please try again.'
-        );
-      }
-    } catch {
-      setStatus('error');
-      setFeedback(
-        `Could not reach the server. Please try again or email me directly at ${emailAddress}.`
-      );
-    } finally {
-      clearTimeout(timeoutId);
+    if (result.ok) {
+      setStatus('success');
+      setFeedback(SUCCESS_MESSAGE);
+      setFormData({ name: '', email: '', subject: '', message: '', website: '' });
+      return;
     }
+
+    setStatus('error');
+    setFeedback(
+      result.message ||
+        `Unable to send your message right now. Please try again or email me directly at ${emailAddress}.`
+    );
   };
 
   return (
@@ -358,9 +405,20 @@ const Contact = ({ profile }) => {
               )}
 
               {status === 'error' && (
-                <div className="form-feedback form-feedback--error" role="alert">
+                <div className="form-feedback form-feedback--error" role="alert" style={{ flexWrap: 'wrap' }}>
                   <AlertCircle size={18} aria-hidden="true" />
                   <span>{feedback}</span>
+                  <a
+                    href={`mailto:${emailAddress}?subject=${encodeURIComponent(
+                      formData.subject.trim() || 'Portfolio Inquiry'
+                    )}&body=${encodeURIComponent(
+                      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\n\n${formData.message.trim()}`
+                    )}`}
+                    className="timeline-tag"
+                    style={{ marginLeft: 'auto', color: 'var(--accent)', borderColor: 'var(--accent)' }}
+                  >
+                    Open Email App
+                  </a>
                 </div>
               )}
 

@@ -23,6 +23,13 @@ const FACTS = [
   { label: 'Focus', value: 'MERN & Full Stack Development' },
 ];
 
+const HIGHLIGHTS = [
+  { value: '5+', label: 'Projects Built' },
+  { value: '3+', label: 'Internships & Training' },
+  { value: 'MERN', label: 'Development Stack' },
+  { value: '2027', label: 'Graduation Year' },
+];
+
 const About = ({ profile }) => {
   return (
     <section id="about" className="section-block">
@@ -42,18 +49,32 @@ const About = ({ profile }) => {
             </h2>
 
             <div className="about-body-columns">
+
               <p>
-                Pursuing my <strong>B.Tech in Computer Science and Engineering</strong> at{' '}
-                <strong>Geeta University (2023–2027)</strong>, I focus on turning ideas into
-                complete web applications using <strong>React</strong>, <strong>Node.js</strong>,{' '}
-                <strong>Express.js</strong>, and <strong>MongoDB</strong>.
+                I enjoy creating <strong>user-friendly interfaces</strong>, developing
+                <strong> secure backend systems</strong>, and turning ideas into
+                <strong> practical digital solutions</strong>. I focus on writing
+                <strong>clean, maintainable code</strong>, solving real-world problems,
+                and continuously improving my skills by exploring new technologies
+                and building <strong>meaningful projects</strong>.
               </p>
+
               <p>
-                Across my internships, industrial training, and personal projects, I have worked
-                on both client state and server architecture—designing responsive layouts,
-                building <strong>RESTful APIs</strong>, modeling MongoDB and SQL data, and securing
-                user flows with <strong>JWT authentication</strong>.
+                With experience in <strong>Frontend Development, Data Analytics, and MERN Stack
+                  Industrial Training</strong>, I have worked on <strong>REST APIs, database management,
+                    JWT authentication, and responsive web design</strong> through internships and
+                real-world projects.
               </p>
+
+            </div>
+
+            <div className="about-metrics-grid">
+              {HIGHLIGHTS.map((item) => (
+                <div key={item.label} className="about-metric-box">
+                  <span className="about-metric-value">{item.value}</span>
+                  <span className="about-metric-label">{item.label}</span>
+                </div>
+              ))}
             </div>
           </div>
 

@@ -41,7 +41,7 @@ const Hero = ({ onNavigate, profile }) => {
       <div className="container">
         {/* Top Editorial Metadata Strip */}
         <div className="hero-meta-strip">
-          <span>REF // MERN &amp; FULL STACK DEVELOPER</span>
+          <span>MERN &amp; FULL STACK DEVELOPER</span>
           <span className="hero-status-pill">
             <span className="status-pulse" aria-hidden="true" />
             <MapPin size={13} aria-hidden="true" /> {locationText}
@@ -147,7 +147,6 @@ const Hero = ({ onNavigate, profile }) => {
                   loading="eager"
                   decoding="async"
                 />
-                <span className="portrait-fig-tag">Fig. 01 // Portrait</span>
               </div>
 
               <div className="portrait-caption">

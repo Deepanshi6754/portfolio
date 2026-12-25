@@ -1124,6 +1124,48 @@ footer {
   font-weight: 600;
 }
 
+.about-metrics-grid {
+  margin-top: 1.65rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.about-metric-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.2rem 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.about-metric-box:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.about-metric-value {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.3vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+
+.about-metric-label {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
 .about-pillars-panel {
   border-left: 1px solid var(--border);
   padding-left: clamp(1.25rem, 2.8vw, 2.25rem);
